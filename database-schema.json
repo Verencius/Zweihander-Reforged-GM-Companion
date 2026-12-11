@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-Sheet-App/main/database-schema.json",
+  "title": "Zweihander Reforged shared Library database, schema 7",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "database",
+    "libraries",
+    "entries"
+  ],
+  "properties": {
+    "format": {
+      "const": "zweihander-forge-library"
+    },
+    "version": {
+      "const": 1
+    },
+    "database": {
+      "$ref": "#/$defs/databaseMetadata"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "libraryLocks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/spell"
+          },
+          {
+            "$ref": "#/$defs/ritual"
+          },
+          {
+            "$ref": "#/$defs/talent"
+          },
+          {
+            "$ref": "#/$defs/profession"
+          },
+          {
+            "$ref": "#/$defs/affliction"
+          },
+          {
+            "$ref": "#/$defs/injury"
+          }
+        ]
+      }
+    },
+    "libraryMetadata": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/libraryMetadata"
+      }
+    }
+  },
+  "$defs": {
+    "databaseMetadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion"
+      ],
+      "properties": {
+        "id": {
+          "const": "zweihander-reforged"
+        },
+        "schemaVersion": {
+          "const": 7
+        },
+        "catalogVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spell": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "spell"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "principle": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Petty",
+                "Lesser",
+                "Greater"
+              ]
+            },
+            "wellspring": {
+              "type": "string",
+              "enum": [
+                "",
+                "Folk Magic",
+                "Arcane Magic",
+                "Divine Magic",
+                "Chaos Magic"
+              ]
+            },
+            "thread": {
+              "type": "string"
+            },
+            "distance": {
+              "type": "string",
+              "enum": [
+                "",
+                "Self",
+                "Close",
+                "CloseNear",
+                "NearFar",
+                "CloseNearFar"
+              ]
+            },
+            "duration": {
+              "type": "string",
+              "enum": [
+                "",
+                "Focus",
+                "Instant",
+                "Forever",
+                "Special"
+              ]
+            },
+            "material": {
+              "type": "string"
+            },
+            "effect": {
+              "type": "string"
+            },
+            "crit_success": {
+              "type": "string"
+            },
+            "crit_fail": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ritual": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "ritual"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "time": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "material": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "string"
+            },
+            "effect": {
+              "type": "string"
+            },
+            "crit_success": {
+              "type": "string"
+            },
+            "crit_fail": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "talent": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "talent"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "talent_type": {
+              "type": "string",
+              "enum": [
+                "",
+                "ancestral",
+                "professional",
+                "general"
+              ]
+            },
+            "ancestry": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "profession": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "profession"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tier": {
+              "type": "string",
+              "enum": [
+                "",
+                "basic",
+                "intermediate",
+                "advanced"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "skill_1": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "skill_2": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "skill_3": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "skill_4": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "skill_5": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "skill_6": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Athletics",
+                "Awareness",
+                "Blackpowder",
+                "Coordination",
+                "Craft",
+                "Disguise",
+                "Folklore",
+                "Gamble",
+                "Guile",
+                "Handling",
+                "Insight",
+                "Leechcraft",
+                "Melee",
+                "Occultism",
+                "Persuasion",
+                "Ranged",
+                "Resolve",
+                "Stealth",
+                "Survival",
+                "Thievery",
+                "Toughness"
+              ]
+            },
+            "attribute": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat +5%",
+                "Brawn +5%",
+                "Agility +5%",
+                "Perception +5%",
+                "Intelligence +5%",
+                "Willpower +5%",
+                "Fellowship +5%"
+              ]
+            },
+            "profession_talent": {
+              "type": "string"
+            },
+            "profession_talent_desc": {
+              "type": "string"
+            },
+            "ancestral_talent": {
+              "type": "string"
+            },
+            "ancestral_talent_desc": {
+              "type": "string"
+            },
+            "bonus_1": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "bonus_2": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "bonus_3": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "bonus_4": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "bonus_5": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "bonus_6": {
+              "type": "string",
+              "enum": [
+                "",
+                "None",
+                "Combat",
+                "Brawn",
+                "Agility",
+                "Perception",
+                "Intelligence",
+                "Willpower",
+                "Fellowship"
+              ]
+            },
+            "talent_1": {
+              "type": "string"
+            },
+            "talent_1_desc": {
+              "type": "string"
+            },
+            "talent_2": {
+              "type": "string"
+            },
+            "talent_2_desc": {
+              "type": "string"
+            },
+            "talent_3": {
+              "type": "string"
+            },
+            "talent_3_desc": {
+              "type": "string"
+            },
+            "profession_talent_ref": {
+              "type": "string"
+            },
+            "talent_1_ref": {
+              "type": "string"
+            },
+            "talent_2_ref": {
+              "type": "string"
+            },
+            "talent_3_ref": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "affliction": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "affliction"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "",
+                "physical",
+                "mental",
+                "spiritual"
+              ]
+            },
+            "duration": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "injury": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "library",
+        "locked",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "injury"
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "",
+                "blunt",
+                "cut",
+                "fire"
+              ]
+            },
+            "duration": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "libraryMetadata": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "ISO 8601 UTC timestamp or catalog release date (YYYY-MM-DD); empty when unknown."
+        }
+      }
+    }
+  }
+}

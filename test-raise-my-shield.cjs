@@ -1,0 +1,30 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const elements=new Map(),saved=new Map(),el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',listeners:{},removeAttribute(){},addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}});return elements.get(id);};
+const ctx={document:{getElementById:el},localStorage:{getItem(){return null},setItem:(key,value)=>saved.set(key,value)},window:{addEventListener(){}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8'),ctx);
+const base=()=>({attribute_combat:40,attribute_brawn:40,attribute_willpower:45,profession_basic_profession_talent:'Raise My Shield',profession_basic_toggle_8:true,weapon_name_1:'Round Shield',weapon_active_1:true,weapon_skill_1:'M',weapon_qualities_1:'Defensive',weapon_name_2:'Sword',weapon_active_2:true,weapon_qualities_2:'Hardened',weapon_name_3:'Buckler',weapon_active_3:false});
+for(const tier of ['basic','intermediate','advanced']){
+ const values={...base(),profession_basic_toggle_8:false,['profession_'+tier+'_profession_talent']:'  RAISE MY SHIELD  ',['profession_'+tier+'_toggle_8']:true},before=JSON.stringify(values),c=ctx.calculate(values);
+ assert.equal(c.weapons[0].qualities,'Defensive, Protective');assert.equal(c.weapons[0].protectiveAdded,true);assert.equal(c.weapons[1].qualities,'Hardened');assert.equal(c.weapons[1].protectiveAdded,false);assert.equal(c.weapons[2].qualities,'');assert.equal(JSON.stringify(values),before);
+ values['profession_'+tier+'_toggle_8']=false;assert.equal(ctx.calculate(values).weapons[0].qualities,'Defensive');
+}
+for(const [field,toggle] of [['ancestral_talent',9],['talent_1',16]])assert.equal(ctx.calculate({...base(),profession_basic_toggle_8:false,['profession_basic_'+field]:'Raise My Shield',['profession_basic_toggle_'+toggle]:true}).weapons[0].qualities,'Defensive');
+for(const name of ['Shield','Tower Shield','shIELD of Dawn','BUCKLER','Steel buckler'])assert.equal(ctx.calculate({...base(),weapon_name_1:name}).weapons[0].protectiveAdded,true,name);
+for(const name of ['Sword','Shieldbreaker','Shieldbearer Sword',''])assert.equal(ctx.calculate({...base(),weapon_name_1:name}).weapons[0].protectiveAdded,false,name);
+for(const qualities of ['Protective','PROTECTIVE, Defensive','Protective (1)']){const c=ctx.calculate({...base(),weapon_qualities_1:qualities});assert.equal(c.weapons[0].qualities,qualities);assert.equal(c.weapons[0].protectiveAdded,false);}
+assert.equal(ctx.calculate({...base(),weapon_qualities_1:''}).weapons[0].qualities,'Protective');
+let c=ctx.calculate({...base(),weapon_active_3:true});assert.equal(c.weapons[2].qualities,'Protective');
+const combined={...base(),profession_intermediate_profession_talent:'Betwixt Two Worlds',profession_intermediate_toggle_8:true};c=ctx.calculate(combined);assert.equal(c.weapons[0].qualities,'Defensive, Elemental, Protective');assert.equal(c.weapons[1].qualities,'Hardened, Elemental');assert.equal(c.weapons[2].qualities,'');
+assert.equal(ctx.calculate({...combined,weapon_qualities_1:'Elemental, Protective'}).weapons[0].qualities,'Elemental, Protective');
+for(let slot=1;slot<=9;slot++){const values={...base(),['weapon_name_'+slot]:'Shield',['weapon_active_'+slot]:true};assert.equal(ctx.calculate(values).weapons[slot-1].protectiveAdded,true);}
+const without=ctx.calculate({...base(),profession_basic_toggle_8:false});c=ctx.calculate(base());assert.equal(c.peril.total,without.peril.total);assert.equal(c.damage.total,without.damage.total);assert.equal(c.weapons[0].success,without.weapons[0].success);assert.equal(c.weapons[0].damageBonus,without.weapons[0].damageBonus);
+ctx.fixture=base();vm.runInContext("current.values=fixture;tab='Equipment';render();",ctx);assert(el('editor').innerHTML.includes('title="Raise My Shield">+ Protective'));assert(el('overview').innerHTML.includes('Defensive, Protective'));assert(ctx.printMarkup().includes('Defensive, Protective'));
+const edit=(key,type,value)=>{for(const fn of el('editor').listeners.input)fn({target:{dataset:{key},type,value,checked:value}});};
+edit('weapon_active_1','checkbox',false);assert.equal(el('weapon-elemental-1').innerHTML,'');assert(!ctx.printMarkup().includes('Defensive, Protective'));
+edit('weapon_active_1','checkbox',true);assert(el('weapon-elemental-1').innerHTML.includes('+ Protective'));
+edit('weapon_name_1','text','Sword');assert.equal(el('weapon-elemental-1').innerHTML,'');edit('weapon_name_1','text','Buckler');assert(el('weapon-elemental-1').innerHTML.includes('+ Protective'));
+edit('weapon_qualities_1','text','Defensive, PROTECTIVE');assert.equal(el('weapon-elemental-1').innerHTML,'');edit('profession_basic_toggle_8','checkbox',false);assert(ctx.printMarkup().includes('Defensive, PROTECTIVE'),'Existing Protective remains when the talent is removed');
+edit('weapon_qualities_1','text','Defensive');edit('profession_basic_toggle_8','checkbox',true);assert(el('weapon-elemental-1').innerHTML.includes('+ Protective'));
+assert.equal(JSON.parse(saved.get('zweihander-forge-v1'))[0].values.weapon_qualities_1,'Defensive');assert.equal(ctx.createLibraryBackup().characters[0].values.weapon_qualities_1,'Defensive');
+vm.runInContext('current.locked=true;render();',ctx);edit('weapon_active_1','checkbox',false);assert.equal(vm.runInContext('current.values.weapon_active_1',ctx),true);assert(/data-key="weapon_qualities_1"[^>]*disabled/.test(el('editor').innerHTML));
+assert(ctx.helpLayout().includes('Raise My Shield'));assert(ctx.helpLayout().includes('word shield or buckler'));const guide=ctx.talentGuide(),professional=guide.slice(guide.indexOf('id="talent-guide-professional"'),guide.indexOf('id="talent-guide-general"'));assert(professional.includes('Raise My Shield'));
+console.log('Passed: Raise My Shield Professional purchase gating, equipped shield/buckler detection, case-insensitive Protective deduplication, Elemental coexistence, live/print qualities, preserved saved text/backups, locks and Help.');

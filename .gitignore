@@ -1,0 +1,30 @@
+# Local character backups and generated QA artifacts
+*.json
+!package.json
+!package-lock.json
+!version.json
+!database-schema.json
+!spell-name-normalization.json
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+__pycache__/
+node_modules/
+tmp/
+
+# GM Companion preview and release artifacts
+dist/
+.openai/
+*.zip
+!gm-version.json
+
+!downloads/GM-Companion-v1.0.0.zip
+
+!Bestiary Core.json
+!downloads/GM-Companion-v1.1.0.zip
+!downloads/GM-Companion-v1.2.0.zip
+!downloads/GM-Companion-v1.2.0-Source.zip
+!gm-faction-symbol.png
+!gm-faction-symbol.webp

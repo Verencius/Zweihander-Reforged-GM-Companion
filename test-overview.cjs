@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const elements=new Map(),saved=[];const el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',listeners:{},removeAttribute(){},addEventListener(type,handler){this.listeners[type]=handler;}});return elements.get(id)};
+const ctx={document:{getElementById:el},localStorage:{getItem(){return null},setItem(key,value){saved.push(value)}},window:{addEventListener(){}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8'),ctx);
+vm.runInContext(`current.values={...current.values,name:'<script>alert(1)</script>',profession_basic_toggle_9:true,profession_basic_ancestral_talent:'Jack of All Trades',supply_name_1:'Rations',weapon_name_1:'Shield',weapon_active_1:true,weapon_qualities_1:'Hardened, Defensive'};render();`,ctx);
+let html=el('overview').innerHTML;assert(html.includes('&lt;script&gt;'));assert(!html.includes('<script>'));for(const title of ['Attributes and Skills','Peril Threshold','Damage Threshold','Initiative Modifier','Talents','Reward Points','Supplies','Weapons'])assert(html.includes(title),title);assert(!html.includes('undefined'));assert.equal((html.match(/data-key="peril_condition_track"/g)||[]).length,6);
+el('overview').listeners.change({target:{dataset:{key:'peril_condition_track'},type:'select-one',value:'minus10'}});html=el('overview').innerHTML;assert(html.includes('→ 25%'));assert(saved.length>0);assert.equal(JSON.parse(saved.at(-1))[0].values.peril_condition_track,'minus10');
+vm.runInContext(`tab='Advancement';render();`,ctx);html=el('editor').innerHTML;assert(html.includes('info-label field-hint'));assert(html.includes('Spiritual Defense'));assert(html.includes('aria-describedby'));for(const tab of ['Personal','Equipment','Magic','Overview']){vm.runInContext(`tab='${tab}';render();`,ctx);assert(!el(tab==='Overview'?'overview':'editor').innerHTML.includes('undefined'),tab);}
+console.log('Passed: Overview panels, escaping, condition changes, autosave, rule hints, and every tab rendering.');
+
+vm.runInContext("tab='Overview';current.values.peril_stress='terrified';overview();",ctx);html=el('overview').innerHTML;
+assert.equal((html.match(/data-key="damage_condition_track"/g)||[]).length,6);assert.equal((html.match(/data-key="peril_stress"/g)||[]).length,4);assert(html.includes('value="terrified" checked'));
+el('overview').listeners.change({target:{dataset:{key:'damage_condition_track'},type:'radio',value:'seriously'}});assert.equal(JSON.parse(saved.at(-1))[0].values.damage_condition_track,'seriously');
+console.log('Passed: expanded Peril/Damage/Horror stages render, select and save.');

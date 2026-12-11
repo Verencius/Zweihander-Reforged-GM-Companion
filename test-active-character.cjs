@@ -1,0 +1,42 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8');
+const characterKey='zweihander-forge-v1',activeKey='zweihander-forge-active-character-id';
+const characters=[{id:'first',values:{name:'First survivor'}},{id:'last-open',locked:true,values:{name:'Last opened survivor',character_notes:'Keep my notes'}}];
+function start(store=new Map(),unavailable=false){
+ const elements=new Map(),writes=[],el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',listeners:{},removeAttribute(){},addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}});return elements.get(id);};
+ const ctx={document:{getElementById:el},localStorage:{getItem(key){if(unavailable)throw Error('Storage unavailable');return store.get(key)??null;},setItem(key,value){if(unavailable)throw Error('Storage unavailable');writes.push(key);store.set(key,value);}},window:{addEventListener(){},confirm(){return true;}}};
+ vm.createContext(ctx);vm.runInContext(source,ctx);
+ return {ctx,store,writes,el,current:()=>vm.runInContext('current.id',ctx)};
+}
+const saved=()=>new Map([[characterKey,JSON.stringify(characters)]]);
+let store=saved(),app=start(store);
+assert.equal(app.current(),'first','Legacy saves open their first character');
+assert.equal(store.get(activeKey),'first');
+const original=store.get(characterKey);
+app.el('library').value='last-open';app.el('library').onchange();
+assert.equal(store.get(activeKey),'last-open','Dropdown selection saves immediately, without editing');
+assert.equal(store.get(characterKey),original,'Switching characters does not rewrite their data');
+app=start(store);assert.equal(app.current(),'last-open');assert.equal(vm.runInContext('current.locked',app.ctx),true);
+assert.equal(app.el('library').value,'last-open');
+assert.equal(vm.runInContext('current.values.character_notes',app.ctx),'Keep my notes');
+const open={dataset:{galleryAction:'open',characterId:'first'}};
+for(const handler of app.el('editor').listeners.click)handler({target:{closest(selector){return selector==='[data-gallery-action]'?open:null;}}});
+assert.equal(start(store).current(),'first','Gallery selection survives a fresh app instance');
+app.el('library').value='missing';app.el('library').onchange();assert.equal(app.current(),'first','Stale dropdown values do not clear the selection');
+app.el('new').onclick();const created=app.current();assert.equal(start(store).current(),created,'New characters reopen after refresh');
+assert.equal(app.ctx.removeCharacter(created),true);assert.equal(start(store).current(),'first','Removing the active character remembers the fallback');
+const beforeFallback=store.get(characterKey);store.set(activeKey,'deleted-on-another-device');app=start(store);
+assert.equal(app.current(),'first');assert.equal(store.get(activeKey),'first','An obsolete ID is replaced with the fallback ID');
+assert.equal(store.get(characterKey),beforeFallback,'Fallback preserves saved character data');
+app=start(new Map([[activeKey,'missing']]));assert.equal(vm.runInContext('characters.length',app.ctx),1);assert.equal(vm.runInContext('current.values.name',app.ctx),undefined);
+assert.equal(app.store.get(activeKey),app.current(),'An empty collection opens a blank character');
+assert.doesNotThrow(()=>start(new Map(),true),'Unavailable storage still allows startup');
+(async()=>{
+ app=start(saved());
+ await app.el('file').onchange({target:{files:[{size:100,text:async()=>JSON.stringify({name:'Imported survivor',attribute_brawn:40})}],value:'selected'}});
+ const imported=app.current();assert.equal(start(app.store).current(),imported,'Imported characters reopen after refresh');
+ const backup=app.ctx.createLibraryBackup();assert.equal(app.ctx.restoreLibraryBackup(backup),true);
+ const restored=app.current();assert.notEqual(restored,imported);assert.equal(start(app.store).current(),restored,'Backup restore remembers the remapped active character ID');
+ assert(app.ctx.helpLayout().includes('Forge reopens the last selected character at startup'));
+ console.log('Passed: last character restored across app instances, dropdown/Gallery selection without edits, locked character preservation, new/import/restore/delete selection, missing-ID and empty-library fallbacks, and unavailable storage.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const elements=new Map();const el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',removeAttribute(){},addEventListener(){}});return elements.get(id)};const ctx={document:{getElementById:el},localStorage:{getItem(){return null}},window:{addEventListener(){}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8'),ctx);
+assert.equal(ctx.highestProfession({}),'survivor');assert.equal(ctx.highestProfession({profession_basic_name:'Burglar',profession_basic_toggle_8:true,profession_intermediate_name:'Jackdaw',profession_intermediate_toggle_8:true,profession_advanced_name:'   ',profession_advanced_toggle_8:true}),'Jackdaw');assert.equal(ctx.highestProfession({profession_basic_name:'Burglar',profession_basic_toggle_8:true,profession_advanced_name:' Blackguard ',profession_advanced_toggle_8:true}),'Blackguard');
+vm.runInContext(`current.values={...current.values,name:'Asche von Middenheim',profession_basic_name:'Burglar',profession_basic_toggle_8:true,profession_intermediate_name:'Jackdaw',profession_intermediate_toggle_8:true};render();`,ctx);let html=el('overview').innerHTML;assert(html.includes('and I’m a <strong>Jackdaw</strong>'));assert(!html.includes('sheet-magic'));assert(html.indexOf('sheet-talents')<html.indexOf('sheet-ledger'));
+vm.runInContext(`tab='Advancement';render();`,ctx);html=el('editor').innerHTML;assert(html.indexOf('Reward Points')<html.indexOf('Automatically Calculated Talents'));assert(html.indexOf('Automatically Calculated Talents')<html.indexOf('Basic Profession'));assert.equal(ctx.fieldHint('profession_basic_ancestral_talent'),'');assert.equal(ctx.fieldHint('profession_basic_profession_talent'),'');assert.equal(ctx.fieldHint('profession_basic_talent_1'),'');
+let print=ctx.printMarkup();assert.equal((print.match(/class="print-page"/g)||[]).length,2);assert(!print.includes('undefined'));
+vm.runInContext(`current.values.spells_count=2;current.values.magic_name_1='Ashen Bolt';current.values.magic_effect_1='A line of flame.';current.values.magic_name_2='Iron Skin';current.values.rituals_count=1;current.values.ritual_name_1='Binding Circle';current.values.ritual_effect_1='Long ritual description '.repeat(500);overview();`,ctx);
+html=el('overview').innerHTML;assert(html.indexOf('sheet-talents')<html.indexOf('sheet-magic'));assert(html.indexOf('sheet-magic')<html.indexOf('sheet-ledger'));print=ctx.printMarkup();const pages=print.split('<section class="print-page">').slice(1);assert.equal(pages.length,3);assert(!pages[0].includes('Ashen Bolt'));assert(!pages[1].includes('Binding Circle'));assert(pages[2].includes('Ashen Bolt'));assert(pages[2].includes('Iron Skin'));assert(pages[2].includes('Binding Circle'));assert(pages[2].includes('Long ritual description '.repeat(500)));assert(!print.includes('undefined'));
+assert.equal(ctx.printScale(700,1400,700,980),.7);assert.equal(ctx.printScale(1400,700,700,980),.5);assert.equal(ctx.printScale(500,500,700,980),1);assert(Number.isFinite(ctx.printScale(0,0,700,980)));
+console.log('Passed: highest profession/fallback, permanent talent guide order, magic overview order, all magic content preserved, two core pages plus optional third page, and fit-to-page scale math.');
+
+el('print-advancement').checked=true;
+const withAdvancement=ctx.printMarkup().split('<section class="print-page">').slice(1);
+assert.equal(withAdvancement.length,4);
+assert(!withAdvancement[1].includes('Profession Advancement'));
+assert(withAdvancement[2].includes('Profession Advancement'));
+assert(withAdvancement[3].includes('Ashen Bolt'));
+el('print-advancement').checked=false;
+assert(!ctx.printMarkup().includes('Profession Advancement'));
+console.log('Passed: optional advancement prints on a separate page before magic.');

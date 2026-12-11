@@ -1,0 +1,33 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const elements=new Map(),saved=new Map(),el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',listeners:{},removeAttribute(){},addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}});return elements.get(id);};
+const ctx={document:{getElementById:el},localStorage:{getItem(){return null},setItem:(key,value)=>saved.set(key,value)},window:{addEventListener(){}}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8'),ctx);
+for(const tier of ['basic','intermediate','advanced']){
+ const values={attribute_brawn:35,['profession_'+tier+'_profession_talent']:'The End Is Nigh',['profession_'+tier+'_toggle_8']:true};
+ assert.equal(ctx.calculate(values).canRestoreAlive,false);assert.equal(ctx.calculate(values).damage.total,6);
+ values['profession_'+tier+'_toggle_8']=false;assert.equal(ctx.calculate(values).canRestoreAlive,true);assert.equal(ctx.calculate(values).damage.total,3);
+}
+assert.equal(ctx.calculate({profession_basic_ancestral_talent:'The End Is Nigh',profession_basic_toggle_9:true}).canRestoreAlive,true,'Requires purchased professional talent');
+vm.runInContext("current.values={...current.values,attribute_brawn:35,profession_basic_profession_talent:'The End Is Nigh, Battle Frenzy',profession_basic_toggle_8:true,damage_condition_track:'seriously',weapon_name_1:'Sword',weapon_skill_1:'M',weapon_damage_1:'1D6+[CB] Damage'};overview();",ctx);
+let track=ctx.screenConditionTrack('damage');assert(/value="alive"[^>]*disabled/.test(track));
+for(const stage of ['lightly','moderately','seriously','grievously','dying'])assert(!new RegExp('value="'+stage+'"[^>]*disabled').test(track));
+assert(track.includes('The End Is Nigh prevents restoration to Alive.'));
+const overviewChange=value=>{for(const fn of el('overview').listeners.change)fn({target:{dataset:{key:'damage_condition_track'},type:'radio',value}});};
+overviewChange('alive');assert.equal(vm.runInContext('current.values.damage_condition_track',ctx),'seriously');
+assert.equal(vm.runInContext('calculate(current.values).weapons[0].damageDice',ctx),1,'Blocked restoration preserves conditional wound effects');
+for(const fn of el('editor').listeners.input)fn({target:{dataset:{key:'damage_condition_track'},type:'select-one',value:'alive'}});
+assert.equal(vm.runInContext('current.values.damage_condition_track',ctx),'seriously','Input path also blocks Alive');
+overviewChange('lightly');assert.equal(vm.runInContext('current.values.damage_condition_track',ctx),'lightly');
+assert.equal(JSON.parse(saved.get('zweihander-forge-v1'))[0].values.damage_condition_track,'lightly');
+assert.equal(vm.runInContext('calculate(current.values).weapons[0].damageDice',ctx),0);
+let printed=ctx.printConditionTrack('damage');assert(printed.includes('class="print-track-row is-unavailable"'));
+assert.equal((printed.match(/class="print-track-square"/g)||[]).length,6,'Printed stages are retained');
+for(const fn of el('editor').listeners.input)fn({target:{dataset:{key:'profession_basic_toggle_8'},type:'checkbox',checked:false,value:''}});
+assert(!/value="alive"[^>]*disabled/.test(ctx.screenConditionTrack('damage')));
+overviewChange('alive');assert.equal(vm.runInContext('current.values.damage_condition_track',ctx),'alive');
+assert(!ctx.printConditionTrack('damage').includes('is-unavailable'));
+vm.runInContext('current.values.profession_basic_toggle_8=true;overview();',ctx);
+assert.equal(vm.runInContext('current.values.damage_condition_track',ctx),'alive','Activating the talent preserves an existing stage');
+assert(/value="alive" checked[^>]*disabled/.test(ctx.screenConditionTrack('damage')));
+assert(ctx.helpLayout().includes('disables Alive'));assert(ctx.talentGuide().includes('Alive cannot be selected'));
+console.log('Passed: The End Is Nigh keeps +3 DTh, disables/guards Alive only while purchased, permits other recovery, preserves existing stages and marks printed Alive unavailable.');

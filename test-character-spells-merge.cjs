@@ -1,0 +1,25 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8');
+function load(saved){const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',removeAttribute(){},addEventListener(){}});return elements.get(id);};const ctx={document:{getElementById:el},localStorage:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)},window:{addEventListener(){},confirm(){return true;}}};vm.createContext(ctx);vm.runInContext(source,ctx);return ctx;}
+const spell=(id,library,name,effect,locked=false)=>({id,library,kind:'spell',locked,values:{name,effect}}),talent=(id,library)=>({id,library,kind:'talent',locked:false,values:{name:'Referenced talent',talent_type:'general',description:'Original text'}});
+const entries=[spell('core-copy','Core','Imposter','Original text'),spell('old-copy','Character spells','Imposter','Original text',true),spell('unique','Character spells','Shadow Slip','A line & <shadow>\nAnother line'),spell('variant','Character spells','Imposter','Different version'),talent('core-talent','Core'),talent('old-talent','Character spells'),{id:'profession',library:'Homebrew',kind:'profession',locked:false,values:{name:'Keep reference',talent_1:'Referenced talent',talent_1_ref:'old-talent',talent_1_desc:'Original text'}}];
+const character=JSON.stringify([{id:'character',locked:true,values:{name:'Asche',character_notes:'Keep my character'}}]);
+const saved=new Map([['zweihander-forge-v1',character],['zweihander-forge-reference-library-v1',JSON.stringify(entries)],['zweihander-forge-library-names-v1','["Core","Character spells","Homebrew"]'],['zweihander-forge-library-locks-v1','["Core","Character spells"]'],['zweihander-forge-library-metadata-v1',JSON.stringify([{name:'Core',author:'Wrong author',version:'older',updatedAt:'2020-01-01'},{name:'Character spells',author:'Old author'},{name:'Homebrew',author:'Custom author',version:'2',updatedAt:'2024-01-01'}])]]);
+let ctx=load(saved),result=JSON.parse(saved.get('zweihander-forge-reference-library-v1'));
+assert.equal(result.length,5,'Only identical entries are consolidated');
+assert(result.every(entry=>entry.library!=='Character spells'));
+assert(result.some(entry=>entry.id==='unique'&&entry.library==='Core'&&entry.values.effect==='A line & <shadow>\nAnother line'&&entry.locked));
+assert(result.some(entry=>entry.id==='variant'&&entry.values.effect==='Different version'));
+assert(result.some(entry=>entry.id==='core-copy'&&entry.locked),'Existing Core ID and incoming protection retained');
+assert(!result.some(entry=>entry.id==='old-copy'||entry.id==='old-talent'));
+assert.equal(result.find(entry=>entry.id==='profession').values.talent_1_ref,'core-talent');
+assert.deepEqual(JSON.parse(saved.get('zweihander-forge-library-names-v1')),['Core','Homebrew']);
+assert.deepEqual(JSON.parse(saved.get('zweihander-forge-library-locks-v1')),['Core']);
+const metadata=JSON.parse(saved.get('zweihander-forge-library-metadata-v1'));assert.equal(metadata.find(record=>record.name==='Core').author,'Zweihander Reforged');assert.equal(metadata.find(record=>record.name==='Homebrew').author,'Custom author');assert(!metadata.some(record=>record.name==='Character spells'));
+assert.equal(saved.get('zweihander-forge-v1'),character,'Character text, copies and locks remain untouched');
+assert(saved.has('zweihander-forge-character-spells-core-merge-v1'));
+assert(ctx.createReferenceLibraryExport('Core').entries.some(entry=>entry.id==='unique'));
+assert(!ctx.createLibraryBackup().referenceLibraryNames.includes('Character spells'));
+const before=JSON.stringify(result);ctx=load(saved);assert.equal(saved.get('zweihander-forge-reference-library-v1'),before,'Reload is idempotent');
+assert(ctx.createReferenceLibrary('Character spells'));ctx=load(saved);assert(JSON.parse(saved.get('zweihander-forge-library-names-v1')).includes('Character spells'),'A later deliberately created library is not repeatedly merged');
+console.log('Passed: one-time Character spells → Core merge, exact duplicate reuse, distinct versions and IDs, source/Core locks, reference remapping, metadata cleanup, unchanged characters, exports/backups and reload behavior.');

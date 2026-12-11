@@ -1,0 +1,35 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('app.js','utf8');let drawn,revoked=0,width=800,height=600;
+const output=size=>'data:image/png;base64,'+Buffer.from('portrait-'+size).toString('base64');
+const canvas={getContext(){return {drawImage(...args){drawn=args}}},toDataURL(type){assert.equal(type,'image/png');assert.equal(this.width,this.height);assert([256,512].includes(this.width));return output(this.width)}};
+const ctx={URL:{createObjectURL(){return 'blob:test'},revokeObjectURL(){revoked++}},Image:class{naturalWidth=width;naturalHeight=height;async decode(){}},document:{createElement(tag){assert.equal(tag,'canvas');return canvas}}};vm.createContext(ctx);
+vm.runInContext(source.slice(source.indexOf('function portraitSource'),source.indexOf('function field')),ctx);
+function app(store=new Map()){
+ const nodes=new Map(),canvases=[],urls={created:0,revoked:0},el=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',value:'',listeners:{},removeAttribute(){},addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}});return nodes.get(id);};
+ const state={decode:()=>Promise.resolve()};const context={URL:{createObjectURL(){urls.created++;return 'blob:portrait'},revokeObjectURL(){urls.revoked++;}},Image:class{naturalWidth=800;naturalHeight=600;decode(){return state.decode();}},document:{getElementById:el,createElement(tag){assert.equal(tag,'canvas');const canvas={getContext(){return {drawImage(...args){canvas.draw=args;}}},toDataURL(){return output(this.width)}};canvases.push(canvas);return canvas;}},localStorage:{getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,value)},window:{addEventListener(){}}};
+ vm.createContext(context);vm.runInContext(fs.readFileSync('schema.js','utf8')+'\n'+source,context);return {ctx:context,store,el,canvases,urls,state};
+}
+(async()=>{
+ for(const size of [256,512]){const result=await ctx.tokenImage({type:'image/jpeg',size:1000},size);assert.equal(result,output(size));assert.deepEqual(drawn.slice(1),[100,0,600,600,0,0,size,size]);assert.equal(canvas.width,size);assert.equal(canvas.height,size);}
+ assert.equal(await ctx.tokenImage({type:'image/jpeg',size:1000}),output(256),'The default remains 256');assert.equal(revoked,3);
+ width=400;height=800;await ctx.tokenImage({type:'image/png',size:1000},512);assert.deepEqual(drawn.slice(1),[0,200,400,400,0,0,512,512]);assert.equal(revoked,4);
+ const crop=ctx.cropSquare(400,800);assert.equal(crop.x,0);assert.equal(crop.y,200);assert.equal(crop.side,400);assert.equal(ctx.portraitSource('https://example.com/a.png'),'');assert.equal(ctx.portraitSource(output(512)),output(512));
+ for(const size of [0,1024,NaN,'512'])await assert.rejects(ctx.tokenImage({type:'image/png',size:1},size),/resolution/);
+ await assert.rejects(ctx.tokenImage({type:'text/plain',size:1},512));await assert.rejects(ctx.tokenImage({type:'image/png',size:21*1024*1024},512));assert.equal(revoked,4,'Rejected files/sizes never create an object URL');
+ width=0;await assert.rejects(ctx.tokenImage({type:'image/png',size:1},512),/dimensions/);assert.equal(revoked,5,'A decode failure still releases its URL');width=800;
+ let instance=app();const c=instance.ctx;
+ assert(c.settingsLayout().includes('value="256" selected'));assert(c.portraitEditor().includes('256 × 256'));vm.runInContext("current.values.portrait='data:image/png;base64,AAAA';current.locked=true;",c);const before=vm.runInContext('JSON.stringify(current)',c);
+ for(const handler of instance.el('editor').listeners.change)await handler({target:{dataset:{setting:'portrait-resolution'},value:'512'}});
+ assert.equal(instance.store.get('zweihander-forge-portrait-resolution'),'512');assert(c.settingsLayout().includes('value="512" selected'));assert(c.portraitEditor().includes('512 × 512'));assert.equal(vm.runInContext('JSON.stringify(current)',c),before,'Resolution preference does not mutate locked characters or existing portraits');assert(!c.setPortraitResolution('1024'));assert(c.settingsLayout().includes('value="512" selected'));
+ vm.runInContext('current.locked=false;',c);const upload={id:'portrait-upload',dataset:{},files:[{type:'image/png',size:1000,name:'original.png'}],value:'chosen'};
+ for(const handler of instance.el('editor').listeners.change)await handler({target:upload});
+ assert.equal(instance.canvases.at(-1).width,512);assert.equal(instance.canvases.at(-1).height,512);assert.equal(vm.runInContext('current.values.portrait',c),output(512));assert.equal(vm.runInContext('current.values.portrait_filename',c),'original.png');assert.equal(upload.value,'');assert.equal(upload.disabled,false);assert.equal(instance.urls.created,1);assert.equal(instance.urls.revoked,1);
+ assert.equal(c.createCharacterExport().values.portrait,output(512));const backup=c.createLibraryBackup(),restored=c.planBackupRestore(backup,[],[]);assert.equal(restored.characters[0].values.portrait,output(512));assert(c.printMarkup().includes(output(512)));assert(c.printMarkup().includes('width="256" height="256"'),'Pixel density does not enlarge the layout');
+ instance=app(instance.store);assert(instance.ctx.settingsLayout().includes('value="512" selected'));assert.equal(vm.runInContext('current.values.portrait',instance.ctx),output(512));assert(instance.ctx.setPortraitResolution('256'));assert.equal(vm.runInContext('current.values.portrait',instance.ctx),output(512),'Changing back keeps the existing 512 portrait');
+ // The selected size is captured when an upload starts, even if Settings changes while decoding.
+ instance.ctx.setPortraitResolution('512');let finish;instance.state.decode=()=>new Promise(resolve=>{finish=resolve});const pending=instance.el('editor').listeners.change.map(handler=>handler({target:{...upload,value:'chosen'}}));assert(finish);instance.ctx.setPortraitResolution('256');finish();await Promise.all(pending);assert.equal(instance.canvases.at(-1).width,512);
+ instance.state.decode=()=>Promise.resolve();for(const handler of instance.el('editor').listeners.change)await handler({target:{...upload,value:'chosen'}});assert.equal(instance.canvases.at(-1).width,256);assert.equal(vm.runInContext('current.values.portrait',instance.ctx),output(256));
+ vm.runInContext('current.locked=true;',instance.ctx);const count=instance.canvases.length;for(const handler of instance.el('editor').listeners.change)await handler({target:{...upload}});assert.equal(instance.canvases.length,count,'Character lock blocks portrait replacement');
+ const invalid=app(new Map([['zweihander-forge-portrait-resolution','1024']]));assert(invalid.ctx.settingsLayout().includes('value="256" selected'));assert(instance.ctx.helpLayout().includes('512 × 512'));
+ console.log('Passed: 256/512 portrait crops and canvas output, valid size/file guards and URL cleanup; remembered Settings selection, unchanged existing portraits/layout, upload size capture, locks, reloads and character/full-backup image preservation.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,19 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const key='zweihander-reforged-database-version',source=fs.readFileSync('schema.js','utf8')+'\n'+fs.readFileSync('app.js','utf8');
+function start(store){const els=new Map(),writes=[],el=id=>{if(!els.has(id))els.set(id,{innerHTML:'',textContent:'',value:'',removeAttribute(){},addEventListener(){}});return els.get(id);};const ctx={document:{getElementById:el},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>{writes.push(k);store.set(k,v);}},window:{addEventListener(){},confirm(){return true}}};vm.createContext(ctx);vm.runInContext(source,ctx);return {ctx,el,writes,run:s=>vm.runInContext(s,ctx)};}
+const hero={id:'local-roster',characterId:'permanent-survivor',revision:12,updatedAt:'2026-12-07T10:20:30.000Z',locked:false,campaignId:'campaign',values:{name:'Recovered survivor',portrait:'data:image/png;base64,AAAA',character_notes:'Keep my notes',attribute_agility:50,burden_object_1:'',burden_penalty_1:0,burden_penalty:0}};
+const store=new Map([[key,JSON.stringify({id:'zweihander-reforged',schemaVersion:7})],['zweihander-forge-v1',JSON.stringify([hero])],['zweihander-forge-campaigns-v1',JSON.stringify([{id:'campaign',name:'Campaign'}])]]),original=store.get('zweihander-forge-v1');
+const app=start(store);assert.equal(app.run('characters.length'),1);assert.equal(app.run('current.values.name'),hero.values.name);assert.equal(store.get('zweihander-forge-v1'),original,'Opening schema 7 must not rewrite characters');
+assert.equal(app.ctx.createCharacterExport().characterId,hero.characterId);assert.equal(app.ctx.createCharacterExport().revision,12);
+app.run("current.values.character_notes='New player note';persist()");assert.equal(app.run('current.revision'),13);assert.notEqual(app.run('current.updatedAt'),hero.updatedAt);
+app.ctx.persist();assert.equal(app.run('current.revision'),13,'Unchanged saves do not advance the source revision');
+const backup=app.ctx.createLibraryBackup(),exported=app.ctx.createCharacterExport();assert.equal(exported.characterId,hero.characterId);assert.equal(exported.revision,13);assert.equal(exported.campaign,'Campaign');
+const restored=app.ctx.planBackupRestore(backup,[],[]);assert.equal(restored.characters[0].characterId,hero.characterId);assert.equal(restored.characters[0].revision,13);assert.equal(restored.characters[0].updatedAt,exported.updatedAt);
+const reloaded=start(store);assert.equal(reloaded.run('current.revision'),13);assert.equal(reloaded.run('current.values.character_notes'),'New player note');
+(async()=>{
+ const imported={...exported,characterId:'another-survivor',revision:8};await app.el('file').onchange({target:{files:[{size:100,text:async()=>JSON.stringify(imported)}],value:'selected'}});
+ assert.equal(app.run('current.characterId'),'another-survivor');assert.equal(app.run('current.revision'),8);assert.equal(app.run('current.values.characterId'),undefined);
+ for(const changed of [{revision:-1},{updatedAt:'2026-02-30T00:00:00.000Z'},{characterId:' trailing '},{updatedAt:undefined}]){const data={...imported,...changed},before=app.run('JSON.stringify(characters)');app.writes.length=0;await app.el('file').onchange({target:{files:[{size:100,text:async()=>JSON.stringify(data)}],value:'selected'}});assert.equal(app.run('JSON.stringify(characters)'),before);assert.equal(app.writes.length,0);}
+ const malformed=new Map(store);malformed.set('zweihander-forge-v1',JSON.stringify([{...hero,revision:-1}]));const before=JSON.stringify([...malformed]);assert.throws(()=>start(malformed),/identity|revision/);assert.equal(JSON.stringify([...malformed]),before);
+ console.log('Passed: schema-7 recovery without character rewrites, source identities/revisions, edit increments, unchanged saves, full backups, single imports, reload and malformed-metadata protection.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
