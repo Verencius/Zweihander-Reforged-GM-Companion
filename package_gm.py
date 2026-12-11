@@ -6,7 +6,7 @@ root = Path(__file__).parent
 html = (root / 'gm-index.html').read_text(encoding='utf-8-sig')
 html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + (root / m[1]).read_text(encoding='utf-8-sig') + '</style>', html)
 html = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (root / m[1]).read_text(encoding='utf-8-sig') + '</script>', html)
-(root / 'GM Companion.html').write_text(html, encoding='utf-8')
+(root / 'GM Companion.html').write_text(html, encoding='utf-8', newline='\n')
 print('Built standalone GM Companion.html')
 
 # Keep companion build metadata independent of the upstream Forge release manifest.
@@ -16,4 +16,4 @@ base = json.loads((root / 'version.json').read_text())['database']
 base['schemaVersion'] = int(re.search(r'GM_SUPPORTED_SCHEMA\s*=\s*(\d+)', (root / 'gm-identity.js').read_text())[1])
 release = json.loads(re.search(r'const GM_APP_RELEASE=(\{[^\n]+\});', (root / 'gm.js').read_text())[1])
 manifest.update(app=release['app'], version=release['version'], date=release['date'], channel=release['channel'], build='gm-v'+release['version'], database=base, sha256=hashlib.sha256((root / 'GM Companion.html').read_bytes()).hexdigest())
-manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
+manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')

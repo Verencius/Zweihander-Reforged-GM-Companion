@@ -43,6 +43,17 @@ assert(c.gmAntagonistEditorMarkup().includes('Short description'));assert(!c.gmA
 run("gmAntagonistDraft.place='Guildhall'");assert(c.gmSaveAntagonistDraft());assert(c.gmAddAntagonistToSession(minorId));assert(!c.gmSessionRosterLayout().includes('data-gm-id="'+run('gmSession().creatures.at(-1).id')+'"'));
 const historyBeforeArchive=run('JSON.stringify(gmSession().creatures)'),revisionBeforeArchive=run('gmCampaignDetails().antagonists.at(-1).revision');
 assert(c.gmArchiveAntagonist(minorId));assert.equal(run('gmCampaignDetails().antagonists.at(-1).revision'),revisionBeforeArchive+1);assert.equal(c.gmAddAntagonistToSession(minorId),false);
+const lockedArchive=run('JSON.stringify(gm)');
+assert.equal(c.gmEditAntagonist(minorId),false);
+assert.equal(c.gmUpdateAntagonist(minorId,{name:'Changed'}),false);
+assert.equal(c.gmUpdateAntagonist(minorId,{archived:false,name:'Changed'}),false);
+assert.equal(c.gmToggleNpcFavorite(minorId),false);
+assert.equal(c.gmRemoveAntagonist(minorId),false);
+assert.equal(run('JSON.stringify(gm)'),lockedArchive);
+run("gmNpcSearch='CLERK'");assert(c.gmNpcMatchesSearch(run('gmCampaignDetails().antagonists.at(-1)')));
+run("gmNpcSearch='Guildhall'");assert(c.gmNpcMatchesSearch(run('gmCampaignDetails().antagonists.at(-1)')));
+run("gmNpcSearch='unknown npc'");assert(!c.gmNpcMatchesSearch(run('gmCampaignDetails().antagonists.at(-1)')));
+run("gmNpcSearch=''");
 assert(!c.gmActiveAntagonists().some(a=>a.id===minorId));assert(!c.gmChaseSources('Marta').some(a=>a.key==='npc:'+minorId));assert(!c.gmSessionTagChoices().some(a=>a.key==='npc:'+minorId));assert.equal(run('JSON.stringify(gmSession().creatures)'),historyBeforeArchive);
 const archivedCopy=c.gmValidate(JSON.parse(run('JSON.stringify(gm)'))).campaignDetails[run('gm.campaignId')].antagonists.find(a=>a.id===minorId);assert.equal(archivedCopy.archived,true);assert.equal(archivedCopy.profession,'Clerk');assert.equal(archivedCopy.place,'Guildhall');assert.equal(archivedCopy.faction,'The Guild');assert.equal(archivedCopy.npcType,'minor');
 assert(c.gmArchiveAntagonist(minorId,false));assert(c.gmActiveAntagonists().some(a=>a.id===minorId));assert(c.gmChaseSources('Marta').some(a=>a.key==='npc:'+minorId));

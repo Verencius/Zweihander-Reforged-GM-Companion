@@ -316,7 +316,7 @@ body .gm-beast-card.reference-entry[data-codex-kind="creature"]{--codex-tint:#e8
 .gm-chase-ladder>div{display:grid;grid-template-rows:80px 69px 69px 55px auto;align-content:start;gap:6px}.gm-chase-ladder .gm-chase-ladder-identity{min-width:0;display:grid;grid-template-columns:45px minmax(0,1fr);grid-template-rows:1fr auto;gap:3px 6px;align-items:start}.gm-chase-ladder-identity .gm-chase-portrait{grid-row:1/3;float:none;width:45px;height:45px;margin:0}.gm-chase-ladder-identity strong{font-size:13px;overflow-wrap:anywhere;line-height:1.3}.gm-chase-ladder-identity small{font-size:11px}.gm-chase-ladder>div>label{margin:0;clear:none;min-width:0}.gm-chase-ladder>div>label:nth-child(2){grid-row:2}.gm-chase-ladder>div>label:nth-child(3){grid-row:3}.gm-chase-peril-threshold{grid-row:4;align-self:start}.gm-chase-peril-threshold span{display:block;font-size:12px}.gm-chase-ladder>div>label:last-child:has(input[type=checkbox]){grid-row:5;display:flex;align-items:center;gap:7px}.gm-chase-ladder input[type=checkbox]{width:auto;margin:0}
 .gm-chase-to-combat{justify-content:flex-end;margin-top:16px}.gm-chase-to-combat button{background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
 
-.gm-codex-library-create{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(140px,1fr) auto;align-items:end;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.gm-codex-library-create label{margin:0;min-width:0}.gm-codex-library-create input{width:100%;min-width:0;box-sizing:border-box}.gm-codex-library-create button{white-space:nowrap}.gm-library-export-hint{margin-bottom:0;font-size:12px}@media(max-width:650px){.gm-codex-library-create{grid-template-columns:1fr}.gm-codex-library-create button{justify-self:start}}
+.gm-codex-library-create{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(140px,1fr) auto;align-items:end;gap:12px;margin-top:18px;padding-top:0;border-top:0}.gm-codex-library-create label{margin:0;min-width:0}.gm-codex-library-create input{width:100%;min-width:0;box-sizing:border-box}.gm-codex-library-create button{white-space:nowrap}.gm-library-export-hint{margin-bottom:0;font-size:12px}@media(max-width:650px){.gm-codex-library-create{grid-template-columns:1fr}.gm-codex-library-create button{justify-self:start}}
 
 .gm-support-link{display:block;margin-top:12px;color:#e3c677}.gm-support-card{margin-top:16px}.gm-survivor-assignments{margin:8px 0 24px}.gm-survivor-assignments h4{margin:0 0 6px}.gm-survivor-dropzones{display:flex;flex-wrap:wrap;gap:12px}.gm-survivor-dropzones .campaign-dropzone{flex:1 1 180px;margin:0;padding:14px;border:2px dashed #aa9164;border-radius:4px}.gm-survivor-dropzones strong,.gm-survivor-dropzones small{display:block}.gm-survivor-dropzones small{margin-top:6px;color:var(--muted)}
 .gm-npc-editor-overview{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:start}.gm-npc-editor-overview label{margin:14px 0 0}.gm-npc-editor-overview textarea{min-height:84px}.gm-npc-picture{padding-top:14px}.gm-npc-picture .gm-chase-portrait{display:block;width:168px;height:168px;object-fit:cover;margin:0;border:1px solid var(--line);border-radius:4px}.gm-npc-picture-empty{padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:8px}.gm-npc-picture-empty>span{font-size:12px}.gm-npc-picture .actions{flex-direction:column;align-items:stretch}.gm-npc-picture .actions button{font-size:12px;padding:8px}.gm-npc-record-portrait{flex:none}.gm-npc-record-portrait .gm-chase-portrait{width:80px;height:80px;margin:0;object-fit:cover;border:1px solid var(--line);border-radius:4px}.gm-npc-stat-reference{margin:10px 0}.gm-npc-stat-reference span{display:inline-block;margin-left:6px;color:var(--muted);font-size:12px}.gm-clone-entry-form{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.gm-clone-entry-form label{flex:1 1 200px;min-width:0;margin:0}.gm-clone-entry-form select{width:100%;min-width:0}.gm-clone-entry-form button{white-space:nowrap}@media(max-width:600px){.gm-npc-editor-overview{grid-template-columns:1fr}.gm-npc-picture{justify-self:start;grid-row:1}.gm-survivor-dropzones .campaign-dropzone{flex-basis:100%}.gm-clone-entry-form{align-items:stretch}.gm-clone-entry-form label{flex-basis:100%}}
@@ -334,9 +334,84 @@ body .gm-beast-card.reference-entry[data-codex-kind="creature"]{--codex-tint:#e8
 @media(max-width:700px){.gm-npc-copy-grid,.gm-npc-social-grid{grid-template-columns:1fr}#gm-antagonist-editor.gm-major-npc-editor .gm-npc-editor-overview{grid-template-columns:minmax(0,1fr) 80px;gap:10px}#gm-antagonist-editor.gm-major-npc-editor .gm-npc-picture .gm-chase-portrait{width:80px;height:80px}.gm-npc-name-row{flex-wrap:wrap}.gm-npc-name-row>label{flex-basis:100%}.gm-npc-stat-picker>label{flex-basis:100%;min-width:0}.gm-npc-stat-picker .actions{flex-direction:column;align-items:stretch;width:100%}}
 
 @media(min-width:701px) and (max-width:1100px){.gm-npc-social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gm-antagonist-panel .gm-antagonist{padding:12px 0}
+#gm-npc-status-panel>.gm-antagonist:first-child{border-top:0}
+.gm-antagonist-panel .gm-antagonist-heading{gap:12px;margin-bottom:6px}
+.gm-antagonist-panel .gm-antagonist p,.gm-antagonist-panel .gm-antagonist .gm-pre{margin:4px 0;line-height:1.4}
+.gm-antagonist-panel .gm-antagonist .actions{gap:6px;margin-top:8px;flex-wrap:wrap}
+.gm-antagonist-panel .gm-antagonist .actions button{padding:7px 10px;font-size:13px}
+.gm-minor-npc-record .gm-npc-record-fields{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin:0}
+.gm-antagonist-panel .gm-minor-npc-record .gm-npc-record-fields>p{margin:0;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
+.gm-antagonist-panel .gm-npc-archive{margin:0;padding:0;border:0}
+.gm-antagonist-panel .gm-antagonist{display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;row-gap:6px;align-items:start}
+.gm-antagonist-panel .gm-antagonist>.gm-antagonist-heading{display:contents}
+.gm-antagonist-panel .gm-antagonist>.gm-antagonist-heading>div:last-child,.gm-antagonist-panel .gm-antagonist>:not(.gm-antagonist-heading){grid-column:2;min-width:0}
+.gm-antagonist-panel .gm-antagonist>.gm-antagonist-heading>div:last-child{grid-row:1;overflow-wrap:anywhere}
+.gm-antagonist-panel .gm-antagonist>:not(.gm-antagonist-heading):not(.actions){grid-column:2/-1}
+.gm-antagonist-panel .gm-antagonist>.actions{grid-column:3;grid-row:1;justify-self:end;align-self:start}
+.gm-antagonist-panel .gm-npc-record-portrait{grid-column:1;grid-row:1 / span 5}
+.gm-antagonist-panel .gm-npc-record-portrait .gm-chase-portrait{width:64px;height:64px}
+.gm-antagonist-panel .gm-npc-record-fields:empty{display:none}
+.gm-antagonist-panel .gm-npc-social-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.gm-antagonist-panel .gm-npc-social-summary>p,.gm-antagonist-panel .gm-antagonist>.actions{margin:0}
+.gm-antagonist-panel .gm-npc-social-summary>p{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.gm-antagonist-panel .gm-npc-record-portrait{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-antagonist-panel .gm-npc-record-portrait .gm-npc-favorite{padding:0;width:30px;height:28px;display:grid;place-items:center;font-size:22px;line-height:1;border:0;background:transparent;color:var(--muted)}
+.gm-antagonist-panel .gm-npc-record-portrait .gm-npc-favorite.is-favorite{color:#916315}
+.gm-npc-search{display:block;max-width:520px;margin:16px 0 0}
+.gm-npc-locked-badge{font:12px system-ui,sans-serif;color:var(--muted);margin-left:8px}
+.gm-antagonist-panel .gm-antagonist.is-archived{color:#73716d;background:#7777770a}
+.gm-antagonist-panel .gm-antagonist.is-archived .gm-chase-portrait{filter:grayscale(1);opacity:.55}
+.gm-antagonist-panel .gm-antagonist.is-archived .gm-npc-disposition{color:inherit}
+.gm-antagonist-panel .gm-antagonist.is-archived button:disabled{opacity:.4;cursor:not-allowed}
+.gm-faction-picture-button{cursor:pointer}
+.gm-faction-picture-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gm-faction-headquarters{flex-basis:100%;font-size:13px;overflow-wrap:anywhere}
+.gm-faction-summary-picture{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.gm-faction-summary-picture .gm-faction-symbol{width:64px;height:64px;margin:0}
+.gm-faction-favorite{padding:0;width:30px;height:28px;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted)}
+.gm-faction-favorite.is-favorite{color:#916315}
+.gm-faction-card-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-self:start;gap:6px;max-width:260px}
+.gm-faction-card-actions button{font-size:13px;padding:7px 10px}
+.gm-faction-card.is-archived{color:#73716d;background:#7777770a}
+.gm-faction-card.is-archived .gm-faction-symbol{filter:grayscale(1);opacity:.55}
+.gm-faction-card.is-archived button:disabled{opacity:.4;cursor:not-allowed}
+.gm-faction-save-status{display:block;margin-top:12px}
+.gm-faction-tabs{margin-top:12px}
+.gm-faction-search{display:block;max-width:520px;margin:16px 0}
+.gm-faction-member-count{font-size:12px;color:var(--muted)}
+.gm-faction-members{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.gm-faction-members ul{padding:0;list-style:none}
+.gm-faction-members li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.gm-faction-members li button{font-size:12px;padding:6px 10px}
+.gm-faction-members>.actions{align-items:end;gap:8px;flex-wrap:wrap}
+.gm-faction-members>.actions>label{min-width:180px;flex:0 1 420px}
+.gm-npc-affiliation{max-width:520px;margin:12px 0}
+#gm-antagonist-editor.gm-major-npc-editor .gm-npc-name-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;max-width:900px}
+#gm-antagonist-editor.gm-major-npc-editor .gm-npc-copy-grid{grid-template-columns:1fr;gap:10px}
+#gm-antagonist-editor.gm-major-npc-editor .gm-npc-copy-grid textarea{height:42px;min-height:42px;resize:vertical;line-height:1.4}
+.gm-major-npc-badge{display:inline-block;font:600 11px system-ui,sans-serif;color:var(--accent);border:1px solid var(--line);border-radius:12px;padding:2px 7px;margin-left:6px;background:#a3273010}
+.gm-faction-member-disposition{display:inline-block;font-size:12px;color:var(--muted);margin-left:10px}
+.gm-faction-member-disposition[data-disposition=Hostile]{color:#8f2831}
+.gm-faction-member-disposition[data-disposition=Friendly]{color:#315d3d}
+.gm-faction-card.is-archived .gm-faction-member-disposition{color:inherit}
+.gm-backup-warning{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 20px;padding:14px 18px;border:1px solid #ba8c3d;border-left:4px solid #a56a16;border-radius:4px;background:#f2e0b7;color:#583b16}
+.gm-backup-warning[hidden]{display:none}
+.gm-backup-warning p{margin:4px 0 0;font-size:13px}
+.gm-backup-warning .actions,.gm-file-settings .actions{display:flex;gap:8px;flex-wrap:wrap}
+.gm-backup-warning .actions{flex-shrink:0}
+.gm-file-settings .settings-option{margin-top:16px}
+.gm-data-file-status{overflow-wrap:anywhere}
+@media(max-width:850px){.gm-backup-warning{align-items:start;flex-direction:column}}
+.gm-faction-card.is-archived .gm-major-npc-badge{color:inherit;background:transparent}
+@media(max-width:700px){#gm-antagonist-editor.gm-major-npc-editor .gm-npc-name-row{grid-template-columns:1fr}}
+.gm-faction-card[hidden]{display:none}
+.gm-faction-tabs [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+@media(max-width:650px){.gm-faction-card>summary{flex-wrap:wrap}.gm-faction-card-actions{margin-left:auto;max-width:100%}.gm-faction-summary-picture .gm-faction-symbol{width:48px;height:48px}}
+@media(max-width:700px){.gm-antagonist-panel .gm-antagonist{grid-template-columns:48px minmax(0,1fr);column-gap:10px}.gm-antagonist-panel .gm-npc-record-portrait .gm-chase-portrait{width:48px;height:48px}.gm-antagonist-panel .gm-antagonist>.actions{grid-column:2;grid-row:2;justify-self:end}}
 
 /* One session recap card holds tags, recap and GM notes. */
-.gm-session-recap-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}.gm-session-recap-fields>label{display:block;min-width:0}.gm-session-recap-fields textarea{width:100%;min-height:280px;resize:vertical}.gm-session-recap-attendance{display:block;border-top:1px solid var(--line);padding-top:12px;margin:18px 0 0;overflow-wrap:anywhere}.gm-session-summary>.gm-session-tags{margin-top:12px}.gm-session-summary .gm-session-tags .gm-create{max-width:none}
+.gm-session-recap-fields{display:grid;grid-template-columns:1fr;gap:20px;margin-top:18px}.gm-session-recap-fields>label{display:block;min-width:0}.gm-session-recap-fields textarea{width:100%;min-height:280px;resize:vertical}.gm-session-recap-attendance{display:block;border-top:1px solid var(--line);padding-top:12px;margin:18px 0 0;overflow-wrap:anywhere}.gm-session-summary>.gm-session-tags{margin-top:12px}.gm-session-summary .gm-session-tags .gm-create{max-width:none}
 @media(max-width:800px){.gm-session-recap-fields{grid-template-columns:1fr;gap:14px}}
 @media print{body.gm-print-session #gm-session-summary .gm-session-recap-fields,body.gm-print-session #gm-session-summary .gm-session-recap-attendance{display:block}body.gm-print-session #gm-session-summary .gm-session-recap-fields>label{display:block;margin-bottom:16px}body.gm-print-session #gm-session-summary .gm-session-tags form{display:none!important}}
 @media print{body.gm-print-session>main{display:block!important;margin:0!important;padding:0!important;max-width:none!important}body.gm-print-session #print-root,body.gm-print-session main>:not(#editor),body.gm-print-session #editor>.gm-workspace>:not(#gm-session-summary){display:none!important}body.gm-print-session #gm-session-summary{position:static!important;width:auto!important;padding:0}body.gm-print-session .gm-print-recap{font-weight:400}}
@@ -352,3 +427,8 @@ body .gm-beast-card.reference-entry[data-codex-kind="creature"]{--codex-tint:#e8
 @media(max-width:600px){#gm-session-rename{flex-wrap:wrap}#gm-session-rename>label{flex-basis:100%}.gm-faction-card{padding:12px}.gm-faction-card>summary{gap:8px}.gm-faction-card>summary>.gm-faction-symbol{width:48px;height:48px}.gm-faction-card-name{font-size:20px}}
 
 .gm-app-version{display:block;margin:12px 0 0;padding:0;border:0;background:transparent;color:inherit;font-size:12px;text-align:left;text-decoration:underline;overflow-wrap:anywhere;max-width:100%}.gm-app-version:hover{background:transparent;color:#fff}.gm-version-card .actions{align-items:center}.gm-release-link{display:inline-block;padding:10px 0}.gm-development-build{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid var(--line);border-radius:12px;font-size:12px}.gm-update-status{overflow-wrap:anywhere}.gm-version-card>.muted{margin-bottom:0;font-size:13px}
+
+/* Survivor identity indicators and matching Codex library management. */
+.gm-import-warning-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.gm-import-warning-heading h3{margin:0}.gm-import-warning-heading button{font-size:12px;padding:6px 10px}.gallery-card,.gm-character-roster-row,.gm-campaign-survivor{position:relative}.gm-missing-identity{position:absolute;top:7px;right:7px;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #76511d;background:#edc469;color:#382911;font:700 16px/1 system-ui,sans-serif;box-shadow:0 1px 3px #0002}.gm-campaign-survivor .gm-missing-identity{top:4px;right:4px;width:19px;height:19px;font-size:14px}.gm-character-roster-row{padding-right:36px}.gm-codex-library-create.reference-library-manager{display:flex;grid-template-columns:none;gap:7px;margin:12px 0}.gm-codex-library-create.reference-library-manager>label{margin:0;flex:0 0 125px;min-width:0}.gm-codex-library-create.reference-library-manager>label[for="gm-library-name"]{flex-basis:160px}.gm-codex-library-create.reference-library-manager>button{margin:0;align-self:end}.gm-codex-library-create.reference-library-manager>.reference-export-button{margin-left:auto}
+[data-gm-loaded-libraries]{padding:0;border:0;box-shadow:none;background:transparent}[data-gm-loaded-libraries] tbody th,[data-gm-loaded-libraries] tbody td{border-bottom:0}[data-gm-loaded-libraries] table{min-width:640px}[data-gm-loaded-libraries] th[scope=row]{min-width:120px}[data-gm-loaded-libraries] td:nth-child(2){min-width:80px}[data-gm-loaded-libraries] td:nth-child(4){min-width:140px}
+@media(max-width:650px){.gm-codex-library-create.reference-library-manager{flex-wrap:wrap;overflow-x:visible}.gm-codex-library-create.reference-library-manager>label,.gm-codex-library-create.reference-library-manager>label[for="gm-library-name"]{flex:1 1 130px}.gm-codex-library-create.reference-library-manager>.reference-export-button{margin-left:0}}

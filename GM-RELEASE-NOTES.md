@@ -1,3 +1,28 @@
+# GM Companion 1.3.0 — 2026-12-11
+
+- Add portable-backup warnings, a close-page prompt for unbacked changes, and Google Drive / OneDrive synced-folder JSON files with create/open/save/disconnect controls, optional file autosave, and external-change detection. Open the HTML locally; the cloud client performs synchronization. Reconnect the data file each visit.
+- Add searchable factions, Headquarters, automatic saving of existing factions, top-right archive/removal controls, favorites, and read-only archived factions.
+- Assign major and minor NPCs to factions using working dropdowns or faction member controls. Show member lists, major NPC badges and member dispositions; preserve links across renames and backups.
+- Make NPC lists searchable and compact, with portraits on the left, star-only favorites below portraits, top-right actions, locked grey archived NPCs, and creation forms closed until requested. Major editors gain Profession and Faction fields plus compact separate Description/Motives rows.
+- Make Bestiary read-only; retain full creature creation and editing in GM Codex. Group GM Codex, Bestiary and Player Codex between sidebar dividers. Remove unused Forge settings from Companion.
+- Stack session recap and GM notes on separate full-width rows, and rename portable backup controls to Export Backup / Restore Backup.
+- Include the Session Add survivor fix, persistent missing-identity markers and improved GM library management from the development build.
+- Update in-app Help, both companion guides, regression checks and reproducible release packaging.
+
+Existing campaign data and schema-7 compatibility are preserved. Export Backup before replacing the HTML, close old tabs, and reopen from the same folder and browser. New factions still require Create faction; existing faction edits autosave. NPC edits retain their Save NPC action.
+
+Validation: all 85 automated test files passed on the final 1.3.0 build. App/source ZIP contents and SHA-256 checksums were verified; rebuilding the source ZIP reproduced identical HTML and release metadata. Browser preview checks cover the changed workflows. File save/conflict/permission behavior is covered by mocked filesystem tests; actual cloud upload is handled by the user's sync client.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
+## Included development changes — 1.2.1-dev.20261211
+
+- Add dismissible character import warnings and corner exclamation marks for survivors without a permanent Character Forge ID. Identity markers remain after dismissal and disappear after a current identified export is linked.
+- Match GM Codex library management to Player Codex: loaded-library listing and metadata, creation, whole-library locks, selected exports and confirmed custom-library removal. Locks protect Codex/Bestiary edits, moves, clones and imports, persist through reloads/backups and preserve individual entry locks.
+
+- Fix Sessions → Add survivor and the matching campaign add form: a selector named id shadowed the form ID, causing the handler to be skipped and the browser to navigate instead. Form dispatch now reads the ID attribute directly, keeping the add action in the app. Existing saves are unchanged.
+- Add a browser regression check for mouse/keyboard submission, candidate filtering, empty selection, locks, preserved notes/recaps, reload persistence and no page navigation.
+
 # GM Companion 1.2.0 — 2026-12-10
 
 Republished on 2026-12-11 in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion). This build directs update checks and release downloads to that repository. The original Sheet App release remains available in its original location.

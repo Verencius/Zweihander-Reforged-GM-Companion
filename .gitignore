@@ -28,3 +28,7 @@ dist/
 !downloads/GM-Companion-v1.2.0-Source.zip
 !gm-faction-symbol.png
 !gm-faction-symbol.webp
+
+.release/
+!downloads/GM-Companion-v1.3.0.zip
+!downloads/GM-Companion-v1.3.0-Source.zip

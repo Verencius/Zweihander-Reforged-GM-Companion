@@ -12,4 +12,12 @@ assert(c.gmAddAntagonist('Joseph','Legacy combined description',{...c.gmLibraryC
 assert(c.gmUpdateAntagonist(npcId,{motives:'Guard the gate'}));assert.equal(run('gmCampaignDetails().antagonists[0].description'),'Legacy combined description');assert.equal(run('gmCampaignDetails().antagonists[0].statsSource.revision'),7);run("gmCreate('session','Run')");assert(c.gmAddAntagonistToSession(npcId));assert(run("gmSession().creatures[0].notes.includes('Guard the gate')"));const snapshot=run('gmBackup()');assert(c.gmRestore(snapshot));const reloaded=harness(h.store);assert.equal(reloaded.run('gmCampaignDetails().antagonists[0].motives'),'Guard the gate');assert.equal(reloaded.run("gm.codex.find(e=>e.id===gm.codex.find(e=>e.name==='Wolf (copy)').weaponIds[0]).name"),'Bite');
 assert(c.gmUpdateAntagonist(npcId,{description:'d'.repeat(15000),motives:'m'.repeat(15000)}));assert(c.gmAddAntagonistToSession(npcId));assert(run('gmSession().creatures.at(-1).notes.length>20000'));assert(c.gmValidate(run('gm')));
 const legacy=c.gmNormalizeAntagonist({id:'old',name:'Old',description:'Keep existing description'});assert.equal(legacy.description,'Keep existing description');assert.equal(legacy.motives,'');assert.throws(()=>c.gmNormalizeAntagonist({...legacy,motives:42}));
-console.log('Passed: survivor campaign drop targets and lock guards, coffee link, editable independent clones with linked copies, NPC reference-only UI, separate motives, hidden metadata, legacy preservation and backup/reload.');
+assert(editor.includes('name="profession"'));
+assert(!card.includes('ant-to-session'));
+assert(c.gmUpdateAntagonist(npcId,{profession:'Scout'}));
+assert(c.gmEditAntagonist(npcId));
+assert(c.gmAntagonistEditorMarkup().includes('value="Scout"'));
+assert(c.gmAntagonistsCard().includes('<strong>Profession:</strong> Scout'));
+const professionBackup=run('gmBackup()');assert(c.gmRestore(professionBackup));
+assert.equal(run('gmCampaignDetails().antagonists[0].profession'),'Scout');
+console.log('Passed: NPC workflows, profession editing and backup preservation, and session actions removed from NPC cards.');

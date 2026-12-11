@@ -6,7 +6,20 @@ const context={console,document:{getElementById:el,body:{classList:{toggle(name,
 vm.createContext(context);vm.runInContext(['schema.js','gm-identity.js','app.js','gm.js','gm-import.js','gm-antagonists.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n'),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('tab'),'Sessions');
+assert(run('gmWorkspace()').includes('Export Backup'));
+assert(run('gmWorkspace()').includes('Restore Backup'));
+assert(!run('settingsLayout()').includes('Overview layout'));
+assert(!run('settingsLayout()').includes('Afflictions and Injuries'));
+assert(run('settingsLayout()').includes('Portrait upload resolution'));
+assert(!run('gmBestiaryLayout()').includes('data-gm-action='));
 assert(run("gmCreate('campaign','The Ash Road')"));
+run('gmAntagonistDraft=null');
+assert(!run('gmAntagonistsCard()').includes('id="gm-antagonist-editor"'));
+assert.equal(run('gmAntagonistDraft'),null);
+run('gmAntagonistEditorDraft()');
+assert(run('gmAntagonistsCard()').includes('id="gm-antagonist-editor"'));
+assert(run('gmAntagonistEditorMarkup()').includes('data-ant-cancel'));
+run('gmAntagonistDraft=null');
 run("characters=[{id:'a',campaignId:gm.campaignId,locked:true,values:{name:'Asche',attribute_perception:40}},{id:'b',campaignId:gm.campaignId,values:{name:'Berta',attribute_perception:30}}];current=characters[0];persist();");
 assert(run("gmCreate('session','Session One')"));
 assert(run("gmToggle('session','a',true)"));assert(run("gmToggle('session','b',true)"));
@@ -195,7 +208,7 @@ assert.throws(()=>run("gmValidate({...gm,sessions:gm.sessions.map(s=>({...s,summ
 assert(run('gmValidate({...gm,sessions:gm.sessions.map(({locked,summary,...s})=>s)})'));
 console.log('Passed: session recap and recorded summary, session/scene lock guards, unlock editing, session isolation, backup preservation and legacy session compatibility.');
 // Antagonists navigation uses the same campaign records as Campaign Designer.
-assert(run("tabs.indexOf('Antagonists')===tabs.indexOf('Character Summary')+1"));assert(run("tabs.indexOf('History')===tabs.indexOf('Trackers')+1&&tabs.indexOf('Campaign Designer')===tabs.indexOf('History')+1&&tabs.indexOf('Heroes')===tabs.indexOf('Campaign Designer')+1&&tabs.indexOf('Library')===tabs.indexOf('Heroes')+1"));
+assert(run("tabs.indexOf('Antagonists')===tabs.indexOf('Character Summary')+1"));assert(run("tabs.indexOf('History')===tabs.indexOf('Trackers')+1&&tabs.indexOf('Campaign Designer')===tabs.indexOf('History')+1&&tabs.indexOf('Heroes')===tabs.indexOf('Campaign Designer')+1&&tabs.indexOf('Library')===tabs.indexOf('Bestiary')+1"));
 run("gmChoose('campaign',campaigns[0].id);tab='Antagonists';render();gmAddAntagonist('Shared antagonist','A shared campaign adversary')");
 assert(el('editor').innerHTML.includes('Shared antagonist'));
 const rearrangedDesigner=run('gmDesignerLayout()');
@@ -328,7 +341,7 @@ console.log('Passed: linked trait selection and removal, default 2D10, Ambush 3D
 const harpyValues=run("gmCreatureAttributeValues(gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock'))");assert.equal(harpyValues.Agility.score,55);assert.equal(harpyValues.Agility.bonus,9);assert.equal(harpyValues.Agility.skillsBonus,20);assert.equal(harpyValues.Brawn.skillsBonus,0);
 const harpySkills=run("gmCreatureSkills(gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock'))");assert(harpySkills.length>0);assert(harpySkills.every(s=>['Agility','Intelligence','Perception'].includes(s.attribute)));assert(harpySkills.filter(s=>s.attribute==='Agility').every(s=>s.total===75));
 run("gmBestiaryDraft={...gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock')}");
-const beastEditor=run('gmBestiaryLayout()');assert(!beastEditor.includes('data-beast-trait='));assert(beastEditor.includes('Add trait'));assert(beastEditor.includes('beast-remove-trait'));assert(!beastEditor.includes('name="initiative"'));assert(!beastEditor.includes('textarea name="initiativeFormula"'));assert(beastEditor.includes('name="initiativeFormula"'));assert(beastEditor.includes('data-beast-attribute="Agility"'));
+const beastEditor=run('gmCreatureEditorLayout()');assert(!beastEditor.includes('data-beast-trait='));assert(beastEditor.includes('Add trait'));assert(beastEditor.includes('beast-remove-trait'));assert(!beastEditor.includes('name="initiative"'));assert(!beastEditor.includes('textarea name="initiativeFormula"'));assert(beastEditor.includes('name="initiativeFormula"'));assert(beastEditor.includes('data-beast-attribute="Agility"'));
 run("gmBestiaryDraft.attributeValues=gmCreatureAttributeValues(gmBestiaryDraft);gmBestiaryDraft.attributeValues.Agility.score=60;gmSaveBeast({name:'Harpy Flock',initiativeModifier:12})");assert.equal(run('gm.codex.at(-1).attributeValues.Agility.score'),60);assert.equal(run('gm.codex.at(-1).initiativeFormula'),'3D10+12');assert(run('gmValidate(JSON.parse(JSON.stringify(gm)))'));
 console.log('Passed: structured attribute migration/editing, canonical nonzero-bonus skills, trait table and single initiative dice field.');
 run("gmBestiaryDraft={...gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock')}");
@@ -346,7 +359,7 @@ assert(run('gmValidate(JSON.parse(JSON.stringify(gm)))'));
 console.log('Passed: weapon columns, single initiative formula, Natural armor migration and BB + armor/+6/+12/+18 thresholds.');
 run("gmBestiaryDraft=null;gmBestiarySearch='harpy'");const compactBestiary=run('gmBestiaryLayout()');assert(compactBestiary.includes('<summary>Harpy Flock'));assert(!compactBestiary.includes('<details class="card gm-beast-card" open'));assert(compactBestiary.includes('id="gm-bestiary-search"'));
 run("gmBestiarySearch='no such beast'");assert(!run('gmBestiaryLayout()').includes('<summary>Harpy Flock'));
-run("gmBestiarySearch='';gmBestiaryDraft={...gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock')}");const editOnly=run('gmBestiaryLayout()');assert(editOnly.includes('gm-bestiary-form'));assert(!editOnly.includes('gm-beast-card'));assert(!editOnly.includes('Skills with bonuses'));assert(!editOnly.includes('No matching creatures'));
+run("gmBestiarySearch='';gmBestiaryDraft={...gm.codex.find(e=>e.id==='bestiary-core-creature-harpy-flock')}");const editOnly=run('gmCreatureEditorLayout()');assert(editOnly.includes('gm-bestiary-form'));assert(!editOnly.includes('gm-beast-card'));assert(!editOnly.includes('Skills with bonuses'));assert(!editOnly.includes('No matching creatures'));
 console.log('Passed: collapsed creature names, search filtering and focused edit view without skill summary or duplicate card.');
 run("gmBestiaryDraft=null;tab='Trackers';gmTrackerDraft='combat'");assert(run('gmTrackersLayout()').includes('name="creature"'));assert(run('gmTrackersLayout()').includes('Harpy Flock'));
 assert(!run("gmQuickTracker('combat',{heroes:['runner'],antagonists:[],creatures:['missing-creature']})"));
@@ -467,12 +480,12 @@ assert(run("gmSetCombatState(sylphSlots[1],'ap',1)"));assert.equal(run('gmCombat
 assert(run("gmSetThresholdModifier(sylphSlots[2],'damage','signed',-2)"));assert(run("gmAdjustedCombatThreshold(gmSceneParticipants().find(p=>p.id===sylphSlots[0]),'damage')").startsWith('12/18/24/30'));
 assert(run('gmSetIncapacitated(sylphSlots[1],true)'));assert.equal(run("gmOrder().filter(p=>p.name==='Air Sylph').length"),0);assert(run('gmSetIncapacitated(sylphSlots[2],false)'));assert.equal(run("gmOrder().filter(p=>p.name==='Air Sylph').length"),3);
 assert(run('gmValidate(JSON.parse(JSON.stringify(gm)))'));assert(run('gmInitiativeRows()').includes('Deadly x3'));
-run("gmBestiaryDraft=JSON.parse(JSON.stringify(gm.codex.find(e=>e.name==='Air Sylph')))");const deadlyEditor=run('gmBestiaryLayout()');assert(deadlyEditor.includes('name="deadly"'));assert(deadlyEditor.includes('name="size"'));assert(!deadlyEditor.includes('Size &amp; classification'));
+run("gmBestiaryDraft=JSON.parse(JSON.stringify(gm.codex.find(e=>e.name==='Air Sylph')))");const deadlyEditor=run('gmCreatureEditorLayout()');assert(deadlyEditor.includes('name="deadly"'));assert(deadlyEditor.includes('name="size"'));assert(!deadlyEditor.includes('Size &amp; classification'));
 assert(run("gmSaveBeast({name:'Air Sylph',size:'Large',classification:'Primeval',deadly:'2'})"));assert.equal(run("gm.codex.find(e=>e.name==='Air Sylph').deadly"),2);assert.equal(run("gm.codex.find(e=>e.name==='Air Sylph').classification"),'Primeval');assert.equal(run('gmSceneParticipants().filter(p=>p.name===\'Air Sylph\').length'),3);
 console.log('Passed: Deadly independent rolls/slots, shared combat state and incapacity, snapshot isolation, validated numeric editing and split size/classification.');
 assert.equal(run("gmCreaturePerilThresholds({attributeValues:{Willpower:{score:45,bonus:12,skillsBonus:0}}})"),'15 / 21 / 27 / 33');assert.equal(run("gmCreaturePerilThresholds({immunities:'Poison, Peril',attributeValues:{Willpower:{score:45,bonus:12,skillsBonus:0}}})"),'–');
 const headingTags=run("gmCreatureHeadingTags({risk:'High (Boss)',size:'Large',classification:'Beyonder'})");assert.equal((headingTags.match(/class="gm-beast-tag"/g)||[]).length,4);assert(headingTags.includes('Beyonder'));
-run("gmBestiaryDraft=JSON.parse(JSON.stringify(gm.codex.find(e=>e.name==='Harpy Flock')))");const perilEditor=run('gmBestiaryLayout()');assert(perilEditor.indexOf('name="deadly"')>perilEditor.indexOf('name="initiativeFormula"'));assert(perilEditor.includes('gm-beast-peril-thresholds'));
+run("gmBestiaryDraft=JSON.parse(JSON.stringify(gm.codex.find(e=>e.name==='Harpy Flock')))");const perilEditor=run('gmCreatureEditorLayout()');assert(perilEditor.indexOf('name="deadly"')>perilEditor.indexOf('name="initiativeFormula"'));assert(perilEditor.includes('gm-beast-peril-thresholds'));
 console.log('Passed: WB+3 peril thresholds and increments, immunity dash, heading tags and adjacent Deadly control.');
 
 const splitRiskTags=run("gmCreatureHeadingTags({risk:'High (Boss/Mindless)'})");for(const tag of ['high','boss','mindless'])assert(splitRiskTags.includes('data-tag="'+tag+'"'));assert(!splitRiskTags.includes('High (Boss/Mindless)'));

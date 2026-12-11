@@ -1,2 +1,4 @@
 "Character Forge.html" -text
 spell-name-normalization.json -text
+"GM Companion.html" text eol=lf
+gm-version.json text eol=lf
