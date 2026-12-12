@@ -23,9 +23,11 @@ source = downloads / f'GM-Companion-v{version}-Source.zip'
 app_entries = [(name, root / name) for name in ['GM Companion.html', 'GM-README.md', 'GM-RELEASE-NOTES.md', 'LICENSE', 'Bestiary Core.json', 'gm-version.json']]
 app_entries.append(('Faction Symbol.png', root / 'gm-faction-symbol.png'))
 archive(app, app_entries)
-extensions = {'.js', '.cjs', '.css', '.html', '.md', '.json', '.py', '.png', '.webp'}
+extensions = {'.js', '.cjs', '.css', '.html', '.md', '.json', '.py', '.ps1', '.png', '.webp'}
 source_entries = [(p.name, p) for p in root.iterdir() if p.is_file() and (p.suffix in extensions or p.name in {'.gitattributes', '.gitignore', 'LICENSE'})]
 source_entries += [(p.relative_to(root).as_posix(), p) for p in (root / 'qa').rglob('*') if p.is_file() and p.suffix in {'.cjs', '.js', '.md'}]
+art_root = root / 'assets' / 'bestiary-art'
+source_entries += [(p.relative_to(root).as_posix(), p) for p in art_root.rglob('*') if p.is_file() and (p.suffix in {'.json', '.md', '.txt'} or (p.parent.name in {'portraits', 'references'} and p.suffix == '.jpg'))]
 archive(source, source_entries)
 checksums = downloads / f'GM-Companion-v{version}-SHA256SUMS.txt'
 checksum_files = [root / 'GM Companion.html', root / 'gm-version.json', root / 'Bestiary Core.json', app, source]
@@ -43,6 +45,9 @@ if '--verify' in sys.argv:
         for name in packaged.namelist():
             assert (extracted / name).resolve().is_relative_to(extracted)
         packaged.extractall(extracted)
+    if (extracted / 'build-bestiary-art.cjs').exists():
+        subprocess.run(['node', str(extracted / 'build-bestiary-art.cjs')], cwd=extracted, check=True)
+        assert (extracted / 'gm-bestiary-art.js').read_bytes() == (root / 'gm-bestiary-art.js').read_bytes()
     subprocess.run([sys.executable, str(extracted / 'package_gm.py')], cwd=extracted, check=True)
     assert (extracted / 'GM Companion.html').read_bytes() == (root / 'GM Companion.html').read_bytes()
     assert (extracted / 'gm-version.json').read_bytes() == (root / 'gm-version.json').read_bytes()

@@ -1,3 +1,17 @@
+# GM Companion 1.4.0 — 2026-12-12
+
+- Add 78 dark ink-and-wash Bestiary combat portraits on parchment, based on creature names and descriptions. Humanoids and groups are included; the Barrel-bellied Orc is depicted as a huge wild boar.
+- Show groups for all five Mob-tagged entries: Harpy Flock, Gibbering Horde, Lemurian Host, Peasant Mob and Swarm. Other entries show a single combatant.
+- Embed compact 256 × 256 portraits in the standalone offline HTML. Install missing default artwork once and upgrade earlier default Mob portraits while preserving custom images and deliberately removed portraits. Creature statistics and existing NPC/tracker snapshots remain unchanged.
+- Enlarge participating-survivor portraits in History for clearer faces and names.
+- Update in-app Help, both companion guides, artwork prompt records, and reproducible source packaging. The source ZIP includes compact images, archived Mob references and generation prompts; full-size generation originals are retained separately in the development workspace.
+
+Existing campaign data and schema-7 compatibility are preserved. Export Backup, close old app tabs, replace GM Companion.html, and reopen it from the same folder and browser. No server or separate image downloads are needed.
+
+Validation: all 86 automated test files passed on the final build. App/source ZIPs, source rebuilds, artwork coverage and SHA-256 checksums were verified. Browser checks confirmed that existing single-creature Mob defaults update to group portraits.
+
+Artwork was generated with the built-in image generation tool. Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.3.0 — 2026-12-11
 
 - Add portable-backup warnings, a close-page prompt for unbacked changes, and Google Drive / OneDrive synced-folder JSON files with create/open/save/disconnect controls, optional file autosave, and external-change detection. Open the HTML locally; the cloud client performs synchronization. Reconnect the data file each visit.

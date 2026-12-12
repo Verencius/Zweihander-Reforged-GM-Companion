@@ -1,0 +1,470 @@
+[
+  {
+    "id": "bestiary-core-creature-harpy-flock",
+    "name": "Harpy Flock",
+    "file": "portraits/harpy-flock.jpg",
+    "original": "originals/harpy-flock-mob.png"
+  },
+  {
+    "id": "bestiary-core-creature-air-sylph",
+    "name": "Air Sylph",
+    "file": "portraits/air-sylph.jpg",
+    "original": "originals/air-sylph-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-arch-zenobite",
+    "name": "Arch Zenobite",
+    "file": "portraits/arch-zenobite.jpg",
+    "original": "originals/arch-zenobite-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-aristocrat",
+    "name": "Aristocrat",
+    "file": "portraits/aristocrat.jpg",
+    "original": "originals/aristocrat-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-attercap-spider",
+    "name": "Attercap Spider",
+    "file": "portraits/attercap-spider.jpg",
+    "original": "originals/attercap-spider-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-banshee",
+    "name": "Banshee",
+    "file": "portraits/banshee.jpg",
+    "original": "originals/banshee-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-barghest",
+    "name": "Barghest",
+    "file": "portraits/barghest.jpg",
+    "original": "originals/barghest-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-barrel-bellied-orc",
+    "name": "Barrel-bellied Orc",
+    "file": "portraits/barrel-bellied-orc.jpg",
+    "original": "originals/barrel-bellied-orc-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-basilisk",
+    "name": "Basilisk",
+    "file": "portraits/basilisk.jpg",
+    "original": "originals/basilisk-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-bog-thing",
+    "name": "Bog Thing",
+    "file": "portraits/bog-thing.jpg",
+    "original": "originals/bog-thing-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-brass-primarch",
+    "name": "Brass Primarch",
+    "file": "portraits/brass-primarch.jpg",
+    "original": "originals/brass-primarch-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-butler-demon",
+    "name": "Butler Demon",
+    "file": "portraits/butler-demon.jpg",
+    "original": "originals/butler-demon-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-carnality-demon",
+    "name": "Carnality Demon",
+    "file": "portraits/carnality-demon.jpg",
+    "original": "originals/carnality-demon-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-chimera",
+    "name": "Chimera",
+    "file": "portraits/chimera.jpg",
+    "original": "originals/chimera-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-cockatrice",
+    "name": "Cockatrice",
+    "file": "portraits/cockatrice.jpg",
+    "original": "originals/cockatrice-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-commoner",
+    "name": "Commoner",
+    "file": "portraits/commoner.jpg",
+    "original": "originals/commoner-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-constable",
+    "name": "Constable",
+    "file": "portraits/constable.jpg",
+    "original": "originals/constable-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-covenite",
+    "name": "Covenite",
+    "file": "portraits/covenite.jpg",
+    "original": "originals/covenite-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-crypt-skeleton",
+    "name": "Crypt Skeleton",
+    "file": "portraits/crypt-skeleton.jpg",
+    "original": "originals/crypt-skeleton-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-death-bat",
+    "name": "Death Bat",
+    "file": "portraits/death-bat.jpg",
+    "original": "originals/death-bat-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-death-hedge",
+    "name": "Death Hedge",
+    "file": "portraits/death-hedge.jpg",
+    "original": "originals/death-hedge-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-deserter-soldier",
+    "name": "Deserter Soldier",
+    "file": "portraits/deserter-soldier.jpg",
+    "original": "originals/deserter-soldier-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-dire-rat",
+    "name": "Dire Rat",
+    "file": "portraits/dire-rat.jpg",
+    "original": "originals/dire-rat-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-draugr",
+    "name": "Draugr",
+    "file": "portraits/draugr.jpg",
+    "original": "originals/draugr-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-dullahan",
+    "name": "Dullahan",
+    "file": "portraits/dullahan.jpg",
+    "original": "originals/dullahan-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-earthen-gnome",
+    "name": "Earthen Gnome",
+    "file": "portraits/earthen-gnome.jpg",
+    "original": "originals/earthen-gnome-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-facedancer",
+    "name": "Facedancer",
+    "file": "portraits/facedancer.jpg",
+    "original": "originals/facedancer-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-fen-wyrm",
+    "name": "Fen Wyrm",
+    "file": "portraits/fen-wyrm.jpg",
+    "original": "originals/fen-wyrm-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-fire-salamander",
+    "name": "Fire Salamander",
+    "file": "portraits/fire-salamander.jpg",
+    "original": "originals/fire-salamander-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-fomorian-crone",
+    "name": "Fomorian Crone",
+    "file": "portraits/fomorian-crone.jpg",
+    "original": "originals/fomorian-crone-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-fomorian-huscarl",
+    "name": "Fomorian Huscarl",
+    "file": "portraits/fomorian-huscarl.jpg",
+    "original": "originals/fomorian-huscarl-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-fomorian-thrall",
+    "name": "Fomorian Thrall",
+    "file": "portraits/fomorian-thrall.jpg",
+    "original": "originals/fomorian-thrall-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-ghoul",
+    "name": "Ghoul",
+    "file": "portraits/ghoul.jpg",
+    "original": "originals/ghoul-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-giant",
+    "name": "Giant",
+    "file": "portraits/giant.jpg",
+    "original": "originals/giant-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-gibbering-horde",
+    "name": "Gibbering Horde",
+    "file": "portraits/gibbering-horde.jpg",
+    "original": "originals/gibbering-horde-mob.png"
+  },
+  {
+    "id": "bestiary-core-creature-goblin-henchman",
+    "name": "Goblin Henchman",
+    "file": "portraits/goblin-henchman.jpg",
+    "original": "originals/goblin-henchman-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-goblin-lowrider",
+    "name": "Goblin Lowrider",
+    "file": "portraits/goblin-lowrider.jpg",
+    "original": "originals/goblin-lowrider-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-goblin-mook",
+    "name": "Goblin Mook",
+    "file": "portraits/goblin-mook.jpg",
+    "original": "originals/goblin-mook-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-goblin-redcap",
+    "name": "Goblin Redcap",
+    "file": "portraits/goblin-redcap.jpg",
+    "original": "originals/goblin-redcap-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-griffon",
+    "name": "Griffon",
+    "file": "portraits/griffon.jpg",
+    "original": "originals/griffon-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-howlbear",
+    "name": "Howlbear",
+    "file": "portraits/howlbear.jpg",
+    "original": "originals/howlbear-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-howling-marauder",
+    "name": "Howling Marauder",
+    "file": "portraits/howling-marauder.jpg",
+    "original": "originals/howling-marauder-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-hydra",
+    "name": "Hydra",
+    "file": "portraits/hydra.jpg",
+    "original": "originals/hydra-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-inquisitor",
+    "name": "Inquisitor",
+    "file": "portraits/inquisitor.jpg",
+    "original": "originals/inquisitor-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-jabberwocky",
+    "name": "Jabberwocky",
+    "file": "portraits/jabberwocky.jpg",
+    "original": "originals/jabberwocky-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-knave",
+    "name": "Knave",
+    "file": "portraits/knave.jpg",
+    "original": "originals/knave-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-lamia",
+    "name": "Lamia",
+    "file": "portraits/lamia.jpg",
+    "original": "originals/lamia-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-large-animals",
+    "name": "Large Animals",
+    "file": "portraits/large-animals.jpg",
+    "original": "originals/large-animals-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-large-insects",
+    "name": "Large Insects",
+    "file": "portraits/large-insects.jpg",
+    "original": "originals/large-insects-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-lemurian-host",
+    "name": "Lemurian Host",
+    "file": "portraits/lemurian-host.jpg",
+    "original": "originals/lemurian-host-mob.png"
+  },
+  {
+    "id": "bestiary-core-creature-light-eater",
+    "name": "Light-eater",
+    "file": "portraits/light-eater.jpg",
+    "original": "originals/light-eater-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-lycanthrope",
+    "name": "Lycanthrope",
+    "file": "portraits/lycanthrope.jpg",
+    "original": "originals/lycanthrope-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-man-eaters",
+    "name": "Man-eaters",
+    "file": "portraits/man-eaters.jpg",
+    "original": "originals/man-eaters-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-nosferatu",
+    "name": "Nosferatu",
+    "file": "portraits/nosferatu.jpg",
+    "original": "originals/nosferatu-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-numina",
+    "name": "Numina",
+    "file": "portraits/numina.jpg",
+    "original": "originals/numina-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-ogre",
+    "name": "Ogre",
+    "file": "portraits/ogre.jpg",
+    "original": "originals/ogre-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-orx-longtooth",
+    "name": "Orx Longtooth",
+    "file": "portraits/orx-longtooth.jpg",
+    "original": "originals/orx-longtooth-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-orx-midtusk",
+    "name": "Orx Midtusk",
+    "file": "portraits/orx-midtusk.jpg",
+    "original": "originals/orx-midtusk-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-orx-swineseer",
+    "name": "Orx Swineseer",
+    "file": "portraits/orx-swineseer.jpg",
+    "original": "originals/orx-swineseer-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-orx-twigfang",
+    "name": "Orx Twigfang",
+    "file": "portraits/orx-twigfang.jpg",
+    "original": "originals/orx-twigfang-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-peasant-mob",
+    "name": "Peasant Mob",
+    "file": "portraits/peasant-mob.jpg",
+    "original": "originals/peasant-mob-mob.png"
+  },
+  {
+    "id": "bestiary-core-creature-phantom",
+    "name": "Phantom",
+    "file": "portraits/phantom.jpg",
+    "original": "originals/phantom-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-pit-dragon",
+    "name": "Pit Dragon",
+    "file": "portraits/pit-dragon.jpg",
+    "original": "originals/pit-dragon-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-reanimated-corpse",
+    "name": "Reanimated Corpse",
+    "file": "portraits/reanimated-corpse.jpg",
+    "original": "originals/reanimated-corpse-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-red-revenant",
+    "name": "Red Revenant",
+    "file": "portraits/red-revenant.jpg",
+    "original": "originals/red-revenant-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-road-agent",
+    "name": "Road Agent",
+    "file": "portraits/road-agent.jpg",
+    "original": "originals/road-agent-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-sidhe-lord",
+    "name": "Sidhe Lord",
+    "file": "portraits/sidhe-lord.jpg",
+    "original": "originals/sidhe-lord-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-silverback-warg",
+    "name": "Silverback Warg",
+    "file": "portraits/silverback-warg.jpg",
+    "original": "originals/silverback-warg-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-siren",
+    "name": "Siren",
+    "file": "portraits/siren.jpg",
+    "original": "originals/siren-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-small-animals",
+    "name": "Small Animals",
+    "file": "portraits/small-animals.jpg",
+    "original": "originals/small-animals-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-splendid-devourer",
+    "name": "Splendid Devourer",
+    "file": "portraits/splendid-devourer.jpg",
+    "original": "originals/splendid-devourer-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-swarm",
+    "name": "Swarm",
+    "file": "portraits/swarm.jpg",
+    "original": "originals/swarm-mob.png"
+  },
+  {
+    "id": "bestiary-core-creature-talking-tree",
+    "name": "Talking Tree",
+    "file": "portraits/talking-tree.jpg",
+    "original": "originals/talking-tree-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-tenebrae",
+    "name": "Tenebrae",
+    "file": "portraits/tenebrae.jpg",
+    "original": "originals/tenebrae-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-troll",
+    "name": "Troll",
+    "file": "portraits/troll.jpg",
+    "original": "originals/troll-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-vampiric-templar",
+    "name": "Vampiric Templar",
+    "file": "portraits/vampiric-templar.jpg",
+    "original": "originals/vampiric-templar-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-water-panther",
+    "name": "Water Panther",
+    "file": "portraits/water-panther.jpg",
+    "original": "originals/water-panther-combat.png"
+  },
+  {
+    "id": "bestiary-core-creature-water-undine",
+    "name": "Water Undine",
+    "file": "portraits/water-undine.jpg",
+    "original": "originals/water-undine-combat.png"
+  }
+]

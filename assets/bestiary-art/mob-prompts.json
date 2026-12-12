@@ -1,0 +1,46 @@
+{
+  "mode": "built-in image_gen",
+  "composition": "Mob-tagged entries show combat groups",
+  "portraits": [
+    {
+      "slug": "harpy-flock",
+      "name": "Harpy Flock",
+      "reference": "portraits/harpy-flock.jpg",
+      "original": "originals/harpy-flock-mob.png",
+      "prompt": "Use case: stylized-concept. EDIT the reference Bestiary portrait into a MOB COMBAT PORTRAIT of HARPY FLOCK. The entry has the Mob tag, so this image must visibly depict a group, replacing the previous single-creature composition. A tight attacking flock of FOUR distinct harpies, each an elderly hag/crow hybrid with ragged modest clothing, black feathered wings, old faces and striking talons. Wings and talons thrust forward in an aerial group assault. Clearly show four heads and four distinct bodies. No human victims, eggs or hatchlings. Preserve the reference creature design, dark finely hatched ink linework, muted watercolor palette and aged warm parchment background. A single coherent group illustration, not panels or a collage. Square composition, the compact mob fills most of the square while all important heads and weapons stay within safe edges. Readable silhouette at 256 × 256 pixels. Keep action aggressive and combat-ready. No busy scenery, no written labels, text, frame, logos or watermark. Non-graphic menace, no gore or nudity. Deliver a finished square illustration.",
+      "archivedReference": "references/harpy-flock-single.jpg"
+    },
+    {
+      "slug": "gibbering-horde",
+      "name": "Gibbering Horde",
+      "reference": "portraits/gibbering-horde.jpg",
+      "original": "originals/gibbering-horde-mob.png",
+      "prompt": "Use case: stylized-concept. EDIT the reference Bestiary portrait into a MOB COMBAT PORTRAIT of GIBBERING HORDE. The entry has the Mob tag, so this image must visibly depict a group, replacing the previous single-creature composition. A charging mob of FIVE distinct pink fleshy demons. Each has a huge fanged maw, smaller mouths with eye-tipped tongues, and spindly bony arms and legs, as in the reference. Vary scale and pose slightly. Show a compact scrabbling horde, with several separate readable bodies, not one fused monster. Preserve the reference creature design, dark finely hatched ink linework, muted watercolor palette and aged warm parchment background. A single coherent group illustration, not panels or a collage. Square composition, the compact mob fills most of the square while all important heads and weapons stay within safe edges. Readable silhouette at 256 × 256 pixels. Keep action aggressive and combat-ready. No busy scenery, no written labels, text, frame, logos or watermark. Non-graphic menace, no gore or nudity. Deliver a finished square illustration.",
+      "archivedReference": "references/gibbering-horde-single.jpg"
+    },
+    {
+      "slug": "lemurian-host",
+      "name": "Lemurian Host",
+      "reference": "portraits/lemurian-host.jpg",
+      "original": "originals/lemurian-host-mob.png",
+      "prompt": "Use case: stylized-concept. EDIT the reference Bestiary portrait into a MOB COMBAT PORTRAIT of LEMURIAN HOST. The entry has the Mob tag, so this image must visibly depict a group, replacing the previous single-creature composition. A surging HOST of SEVEN distinct screaming flaming skull apparitions, clustered like a dangerous swarm. Shared curling sulfurous smoke and orange fire tie the group together, but show seven separate skull faces clearly, with several forward-facing skulls threatening the viewer. No single giant central skull dominating everything. Preserve the reference creature design, dark finely hatched ink linework, muted watercolor palette and aged warm parchment background. A single coherent group illustration, not panels or a collage. Square composition, the compact mob fills most of the square while all important heads and weapons stay within safe edges. Readable silhouette at 256 × 256 pixels. Keep action aggressive and combat-ready. No busy scenery, no written labels, text, frame, logos or watermark. Non-graphic menace, no gore or nudity. Deliver a finished square illustration.",
+      "archivedReference": "references/lemurian-host-single.jpg"
+    },
+    {
+      "slug": "peasant-mob",
+      "name": "Peasant Mob",
+      "reference": "portraits/peasant-mob.jpg",
+      "original": "originals/peasant-mob-mob.png",
+      "prompt": "Use case: stylized-concept. EDIT the reference Bestiary portrait into a MOB COMBAT PORTRAIT of PEASANT MOB. The entry has the Mob tag, so this image must visibly depict a group, replacing the previous single-creature composition. A compact angry MOB of SIX adult peasants, men and women in worn late-medieval/Renaissance farmer clothing. They advance together in threatening fighting stances, pitchforks, sickles, clubs and other farming implements raised. Make multiple separate heads and bodies clearly readable. They are the entire subject: no nobles, victims or other opposing figures. Preserve the reference creature design, dark finely hatched ink linework, muted watercolor palette and aged warm parchment background. A single coherent group illustration, not panels or a collage. Square composition, the compact mob fills most of the square while all important heads and weapons stay within safe edges. Readable silhouette at 256 × 256 pixels. Keep action aggressive and combat-ready. No busy scenery, no written labels, text, frame, logos or watermark. Non-graphic menace, no gore or nudity. Deliver a finished square illustration.",
+      "archivedReference": "references/peasant-mob-single.jpg"
+    },
+    {
+      "slug": "swarm",
+      "name": "Swarm",
+      "reference": "portraits/swarm.jpg",
+      "original": "originals/swarm-mob.png",
+      "prompt": "Use case: stylized-concept. EDIT the reference Bestiary portrait into a MOB COMBAT PORTRAIT of SWARM. The entry has the Mob tag, so this image must visibly depict a group, replacing the previous single-creature composition. A dense attacking SWARM of TWELVE plague rats pouring forward together. Natural rat anatomy on all fours, ragged fur, long naked tails, sharp incisors, claws. Some rear or leap, others scurry in a tightly packed mass. No clothes, crowns or weapons. No single oversized rat protagonist: the mob itself is the subject. Preserve the reference creature design, dark finely hatched ink linework, muted watercolor palette and aged warm parchment background. A single coherent group illustration, not panels or a collage. Square composition, the compact mob fills most of the square while all important heads and weapons stay within safe edges. Readable silhouette at 256 × 256 pixels. Keep action aggressive and combat-ready. No busy scenery, no written labels, text, frame, logos or watermark. Non-graphic menace, no gore or nudity. Deliver a finished square illustration.",
+      "archivedReference": "references/swarm-single.jpg"
+    }
+  ]
+}

@@ -32,3 +32,9 @@ dist/
 .release/
 !downloads/GM-Companion-v1.3.0.zip
 !downloads/GM-Companion-v1.3.0-Source.zip
+
+!downloads/GM-Companion-v1.4.0.zip
+!downloads/GM-Companion-v1.4.0-Source.zip
+!assets/bestiary-art/*.json
+!assets/bestiary-art/portraits/*.jpg
+!assets/bestiary-art/references/*.jpg

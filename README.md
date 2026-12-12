@@ -1,16 +1,16 @@
 # Zweihänder Reforged GM Companion
 
-Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.3.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.3.0) (2026-12-11).
+Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.4.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.4.0) (2026-12-12).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.3.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.3.0/downloads/GM-Companion-v1.3.0.zip)
-- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.3.0/GM%20Companion.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.3.0/downloads/GM-Companion-v1.3.0-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.3.0/downloads/GM-Companion-v1.3.0-SHA256SUMS.txt)
+- [GM Companion 1.4.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.4.0/downloads/GM-Companion-v1.4.0.zip)
+- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.4.0/GM%20Companion.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.4.0/downloads/GM-Companion-v1.4.0-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.4.0/downloads/GM-Companion-v1.4.0-SHA256SUMS.txt)
 
 ## Backups and synced folders
 
@@ -100,7 +100,7 @@ Clone creates an unlocked, independent entry in a custom library. Creature clone
 
 Bestiary portraits use **256 × 256 pixels**. Risk tags use green/orange/red, Boss gold and Mindless silver. Animalian is forest green; Beyonder midnight violet; Corrupted oxblood; Humanoid slate blue; Primeval burnt umber; Supernatural spectral teal. Sizes retain filled parchment tags.
 
-The bundled Bestiary Core contains 78 creatures with linked weapon and trait records from the supplied references. One-time imports add missing records without overwriting local edits. Library changes do not retroactively alter NPC or tracker copies.
+The bundled Bestiary Core contains 78 creatures with linked weapon and trait records from the supplied references. Each has a dark ink-and-wash combat portrait on parchment, showing combat groups for Mob-tagged entries and one combatant for other entries. The app installs compact 256 × 256 artwork once where a portrait is missing, preserving custom portraits. Change or remove images in the GM Codex creature editor; removed images stay removed. Full-size artwork and the generation prompts are kept in the source workspace under `assets/bestiary-art`. One-time imports add missing records without overwriting local edits. Library changes do not retroactively alter NPC or tracker copies.
 
 ## Saving and backups
 
@@ -112,7 +112,7 @@ GM backups can contain private notes and campaign secrets. Share a survivor expo
 
 ## Application version and updates
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.3.0** (2026-12-11).
+The sidebar version link opens About → Version & Updates. Current stable version: **1.4.0** (2026-12-12).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 
