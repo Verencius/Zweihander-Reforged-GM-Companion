@@ -10,7 +10,7 @@ function gmBackupFingerprint(data=gmBackup()){
  const stable=value=>Array.isArray(value)?value.map(stable):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
  return gmFileHash(JSON.stringify(stable({forge,gm:state})));
 }
-function gmHasPortableData(){return campaigns.length>0||characters.length>0||(gm.codexLibraries||[]).some(l=>!gmBuiltinCodexLibrary(l.name))||gm.codex.some(e=>!gmBuiltinCodexLibrary(e.library||'Unfiled'))||referenceLibraries.some(name=>name!=='Core');}
+function gmHasPortableData(){return (gm.bestiaryFavorites||[]).length>0||campaigns.length>0||characters.length>0||(gm.codexLibraries||[]).some(l=>!gmBuiltinCodexLibrary(l.name))||gm.codex.some(e=>!gmBuiltinCodexLibrary(e.library||'Unfiled'))||referenceLibraries.some(name=>name!=='Core');}
 function gmRefreshBackupWarning(){
  gmBackupChanged=gmHasPortableData()&&gmBackupFingerprint()!==gmBackupReceipt?.fingerprint;
  const panel=$('gm-backup-warning');if(panel){panel.hidden=!gmBackupChanged;panel.innerHTML=gmBackupChanged?`<div><strong>Changes are not backed up to a file.</strong><p>Browser autosave keeps data on this device. Open Settings to export a backup or reconnect your CampaignForge folder.</p></div><div class="actions">${gmButton('file-settings','Backup settings')}</div>`:'';}

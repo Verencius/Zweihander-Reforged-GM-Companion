@@ -11,7 +11,7 @@ assert(!run('gmWorkspace()').includes('Restore Backup'));
 assert(!run('settingsLayout()').includes('Overview layout'));
 assert(!run('settingsLayout()').includes('Afflictions and Injuries'));
 assert(run('settingsLayout()').includes('Portrait upload resolution'));
-assert(!run('gmBestiaryLayout()').includes('data-gm-action='));
+for(const action of ['beast-edit','beast-new','remove-entry','lock-entry'])assert(!run('gmBestiaryLayout()').includes('data-gm-action="'+action+'"'));
 assert(run("gmCreate('campaign','The Ash Road')"));
 run('gmAntagonistDraft=null');
 assert(!run('gmAntagonistsCard()').includes('id="gm-antagonist-editor"'));

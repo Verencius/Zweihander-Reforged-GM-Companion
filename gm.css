@@ -430,5 +430,25 @@ body .gm-beast-card.reference-entry[data-codex-kind="creature"]{--codex-tint:#e8
 
 /* Survivor identity indicators and matching Codex library management. */
 .gm-import-warning-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.gm-import-warning-heading h3{margin:0}.gm-import-warning-heading button{font-size:12px;padding:6px 10px}.gallery-card,.gm-character-roster-row,.gm-campaign-survivor{position:relative}.gm-missing-identity{position:absolute;top:7px;right:7px;z-index:1;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #76511d;background:#edc469;color:#382911;font:700 16px/1 system-ui,sans-serif;box-shadow:0 1px 3px #0002}.gm-campaign-survivor .gm-missing-identity{top:4px;right:4px;width:19px;height:19px;font-size:14px}.gm-character-roster-row{padding-right:36px}.gm-codex-library-create.reference-library-manager{display:flex;grid-template-columns:none;gap:7px;margin:12px 0}.gm-codex-library-create.reference-library-manager>label{margin:0;flex:0 0 125px;min-width:0}.gm-codex-library-create.reference-library-manager>label[for="gm-library-name"]{flex-basis:160px}.gm-codex-library-create.reference-library-manager>button{margin:0;align-self:end}.gm-codex-library-create.reference-library-manager>.reference-export-button{margin-left:auto}
-[data-gm-loaded-libraries]{padding:0;border:0;box-shadow:none;background:transparent}[data-gm-loaded-libraries] tbody th,[data-gm-loaded-libraries] tbody td{border-bottom:0}[data-gm-loaded-libraries] table{min-width:640px}[data-gm-loaded-libraries] th[scope=row]{min-width:120px}[data-gm-loaded-libraries] td:nth-child(2){min-width:80px}[data-gm-loaded-libraries] td:nth-child(4){min-width:140px}
+
 @media(max-width:650px){.gm-codex-library-create.reference-library-manager{flex-wrap:wrap;overflow-x:visible}.gm-codex-library-create.reference-library-manager>label,.gm-codex-library-create.reference-library-manager>label[for="gm-library-name"]{flex:1 1 130px}.gm-codex-library-create.reference-library-manager>.reference-export-button{margin-left:0}}
+
+.gm-folder-current-state{padding:12px 14px;border:1px solid #b5aa92;border-left-width:4px;border-radius:4px;background:#e6e2d9;color:#47433a;line-height:1.5}
+.gm-folder-current-state.is-connected{border-color:#64856c;background:#e0eade;color:#284f33}
+.gm-folder-current-state.is-paused,.gm-folder-current-state.is-busy{border-color:#ba8c3d;background:#f2e0b7;color:#583b16}
+
+.gm-library-row-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.gm-bestiary-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gm-bestiary-filters [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gm-beast-card.reference-entry .gm-beast-favorite{font:24px/1 Georgia,serif;padding:2px 6px;min-width:32px;background:transparent;border-color:transparent;color:#625744}
+.gm-beast-card.reference-entry .gm-beast-favorite.is-favorite{color:#78500c;background:#f1d899;border-color:#ac853c}
+@media(max-width:1100px){.gm-beast-card.reference-entry{grid-template-columns:minmax(0,1fr) auto}.gm-beast-card.reference-entry:has(>details[open]){grid-template-columns:minmax(0,1fr) auto}.gm-beast-card.reference-entry>details{min-width:0}}
+
+.gm-beast-card.reference-entry:has(>details[open]){grid-template-columns:minmax(0,1fr) auto;align-items:start}
+
+.gm-library-removal-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:min(560px,calc(100vw - 40px));max-height:calc(100dvh - 40px);box-sizing:border-box;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 12px 48px #0005}
+.gm-library-removal-dialog::backdrop{background:#21181499}
+.gm-library-removal-dialog h3{margin:0 0 16px}
+.gm-library-removal-dialog p{line-height:1.6}
+.gm-library-removal-dialog .actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:20px}
+.gm-library-removal-dialog [data-gm-action="gm-library-remove-confirm"]{background:var(--accent);border-color:var(--accent);color:#fff}
