@@ -1,16 +1,26 @@
 # Zweihänder Reforged GM Companion
 
-Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.4.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.4.0) (2026-12-12).
+Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.5.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.5.0) (2026-12-13).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.4.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.4.0/downloads/GM-Companion-v1.4.0.zip)
-- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.4.0/GM%20Companion.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.4.0/downloads/GM-Companion-v1.4.0-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.4.0/downloads/GM-Companion-v1.4.0-SHA256SUMS.txt)
+- [GM Companion 1.5.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.0/downloads/GM-Companion-v1.5.0.zip)
+- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.0/GM%20Companion.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.0/downloads/GM-Companion-v1.5.0-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.0/downloads/GM-Companion-v1.5.0-SHA256SUMS.txt)
+
+## CampaignForge folder autosave
+
+Choose **Set up CampaignForge** on the launch banner or in **Settings → CampaignForge folder**. Select a parent folder: the app creates `CampaignForge` inside it, or uses the folder directly when you select an existing `CampaignForge` folder. This browser permission step is required the first time. Chrome and Edge support this feature.
+
+The app remembers the folder when browser storage allows it. On launch it checks permission and automatically loads the workspace; use **Reconnect CampaignForge** when permission needs renewal. A new campaign gets a JSON file and later edits save automatically after a short pause. Shared libraries and unassigned survivors use `shared.json`; `workspace.json` records the active campaign files. Filenames use stable IDs, so renaming campaigns keeps their file. Keep the whole folder together when moving or syncing it.
+
+Campaign and shared files retain the previous committed version, and the workspace index commits last. An interrupted save can load the previous complete workspace. Failed writes show **Retry save**, and browser autosave continues. External file changes pause writing. If browser edits and folder data differ at launch, choose **Load folder data** or **Save browser data**; neither copy is overwritten automatically. Restoring a portable backup also pauses folder autosave until you choose which copy to keep.
+
+Removed campaigns disappear from the workspace list; their files remain on disk for recovery and are not automatically reimported. **Disconnect folder** keeps the files and browser data. Folder access may need to be granted again after browser cleanup, moving the HTML, or using another device. For Google Drive or OneDrive, choose a synced parent folder, use one computer or app tab at a time, and wait for sync before switching. The app confirms local writes; your cloud client handles uploading.
 
 ## Backups and synced folders
 
@@ -112,7 +122,7 @@ GM backups can contain private notes and campaign secrets. Share a survivor expo
 
 ## Application version and updates
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.4.0** (2026-12-12).
+The sidebar version link opens About → Version & Updates. Current stable version: **1.5.0** (2026-12-13).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 

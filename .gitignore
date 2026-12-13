@@ -38,3 +38,6 @@ dist/
 !assets/bestiary-art/*.json
 !assets/bestiary-art/portraits/*.jpg
 !assets/bestiary-art/references/*.jpg
+
+!downloads/GM-Companion-v1.5.0.zip
+!downloads/GM-Companion-v1.5.0-Source.zip

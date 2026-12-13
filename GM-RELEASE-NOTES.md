@@ -1,3 +1,20 @@
+# GM Companion 1.5.0 — 2026-12-13
+
+- Add CampaignForge folder storage in the launch banner and Settings. Select a parent folder once; the app creates CampaignForge inside it or opens an existing CampaignForge folder.
+- Create and automatically update a separate JSON file for each campaign. Shared Codex libraries and unassigned survivors use a shared file. Stable filenames survive campaign renames.
+- Remember folder access in browser storage and automatically load it on launch when permission remains granted. Reconnect CampaignForge renews expired access. The first folder selection requires a user action in Chrome or Edge; the HTML app cannot silently choose an arbitrary disk folder.
+- Queue autosaves after edits. Keep the previous committed file versions and commit the workspace index last, so interrupted saves can reopen the previous complete workspace. Offer Retry save after write failures.
+- Preserve browser autosave and portable backup exports. Pause on external edits or conflicting unsaved browser changes; let the user choose Load folder data or Save browser data. Disconnect keeps files, and removed campaigns stay off the workspace list while their files remain available for recovery.
+- Update in-app Help, both companion guides and regression checks. Google Drive / OneDrive folders can be selected locally; their sync clients handle uploading. Use one app tab or computer at a time.
+
+Start with **Set up CampaignForge** on the launch banner or in **Settings → CampaignForge folder**. Keep the complete folder together when moving or syncing it. Existing campaigns are saved to the new folder on setup; opening a different existing workspace asks before replacing browser data.
+
+Existing campaign data and schema-7 compatibility are preserved. Export Backup, close old app tabs, replace GM Companion.html, and reopen it from the same folder and browser.
+
+Validation: all 87 automated test files passed. Folder tests cover split/join round trips, queued saves, stable filenames, remembered startup, permission renewal, external changes, canceled replacements, interrupted commits including survivor transfers, retry after initial-save failure, malformed/future data, and disconnect preservation. Filesystem operations are tested with mocked browser handles; actual folder permission is granted by the user in the browser. App/source ZIP rebuilds and SHA-256 checksums were verified.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.4.0 — 2026-12-12
 
 - Add 78 dark ink-and-wash Bestiary combat portraits on parchment, based on creature names and descriptions. Humanoids and groups are included; the Barrel-bellied Orc is depicted as a huge wild boar.

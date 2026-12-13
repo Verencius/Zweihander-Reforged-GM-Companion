@@ -66,7 +66,7 @@ async function gmSaveDataFile(requestPermission=true){
 const gmFilesOriginalSave=gmSave;gmSave=function(){const result=gmFilesOriginalSave();gmPortableDataChanged();return result;};
 const gmFilesOriginalPersist=persist;persist=function(){const result=gmFilesOriginalPersist();gmPortableDataChanged();return result;};
 const gmFilesOriginalDownload=gmDownload;gmDownload=function(data,name){const result=gmFilesOriginalDownload(data,name);if(data?.format==='zweihander-gm-backup')gmRecordPortableSave(gmBackupFingerprint(data));return result;};
-const gmFilesOriginalRestore=gmRestore;gmRestore=function(data){const result=gmFilesOriginalRestore(data);if(result){gmDataFile=null;gmDataFileAuto=false;gmDataFileSignature='';gmRecordPortableSave();}return result;};
+const gmFilesOriginalRestore=gmRestore;gmRestore=function(data,confirmReplace=true){const result=gmFilesOriginalRestore(data,confirmReplace);if(result){gmDataFile=null;gmDataFileAuto=false;gmDataFileSignature='';gmRecordPortableSave();}return result;};
 const gmFilesOriginalSettings=settingsLayout;settingsLayout=()=>gmFilesOriginalSettings().replace('</section>',gmFileSettingsLayout()+'</section>');
 const gmFilesOriginalRender=render;render=function(){gmFilesOriginalRender();gmRefreshBackupWarning();};
 function gmFileAction(event){const button=event.target.closest?.('[data-gm-action]');if(!button)return;const action=button.dataset.gmAction;
