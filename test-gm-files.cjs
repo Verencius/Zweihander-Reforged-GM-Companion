@@ -30,8 +30,8 @@ async function flush(){const pending=[...timers.values()];timers.clear();for(con
  fail=false;permission='denied';assert.equal(await c.gmSaveDataFile(false),false);assert.equal(writes,2);
  permission='granted';run('gmDataFileAuto=true');c.gmSave();await flush();assert.equal(writes,3);assert.equal(c.gmRefreshBackupWarning(),false);
  const receipt=run('JSON.stringify(gmBackupReceipt)');c.window.showSaveFilePicker=async()=>{const error=Error('Canceled');error.name='AbortError';throw error;};assert.equal(await c.gmCreateDataFile(),false);assert.equal(run('JSON.stringify(gmBackupReceipt)'),receipt);
- const settings=c.gmFileSettingsLayout();assert(settings.includes('Google Drive'));assert(settings.includes('OneDrive'));assert(settings.includes('Automatically save'));
- delete c.window.showSaveFilePicker;assert(c.gmFileSettingsLayout().includes('Direct file access is unavailable'));
+ const settings=c.gmFileSettingsLayout();assert(settings.includes('Export Backup'));assert(settings.includes('Restore Backup'));assert(!settings.includes('file-create'));assert(!settings.includes('gm-data-file-auto'));
+ delete c.window.showSaveFilePicker;assert(c.gmFileSettingsLayout().includes('Restore Backup'));
  run("gmDataFileAuto=false;gm.campaignDetails[gm.campaignId].description='After backup';gmSave()");await flush();assert(c.gmRefreshBackupWarning());
  assert.equal(JSON.parse(storage.get('zweihander-gm-backup-receipt-v1')).fingerprint,run('gmBackupReceipt.fingerprint'));
  console.log('Passed: portable-backup warning/no-op receipts, close warning, synced-file create/open/save, canceled restores/pickers, external conflicts, failed writes/permissions, optional autosave and unsupported-browser fallback.');

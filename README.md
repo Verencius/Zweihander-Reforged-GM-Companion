@@ -1,20 +1,20 @@
 # Zweihänder Reforged GM Companion
 
-Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.5.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.5.0) (2026-12-13).
+Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.5.1](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.5.1) (2026-12-13).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.5.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.0/downloads/GM-Companion-v1.5.0.zip)
-- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.0/GM%20Companion.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.0/downloads/GM-Companion-v1.5.0-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.0/downloads/GM-Companion-v1.5.0-SHA256SUMS.txt)
+- [GM Companion 1.5.1 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.1/downloads/GM-Companion-v1.5.1.zip)
+- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.1/GM%20Companion.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.5.1/downloads/GM-Companion-v1.5.1-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.5.1/downloads/GM-Companion-v1.5.1-SHA256SUMS.txt)
 
 ## CampaignForge folder autosave
 
-Choose **Set up CampaignForge** on the launch banner or in **Settings → CampaignForge folder**. Select a parent folder: the app creates `CampaignForge` inside it, or uses the folder directly when you select an existing `CampaignForge` folder. This browser permission step is required the first time. Chrome and Edge support this feature.
+Choose **Set up CampaignForge** on the launch banner or in **Settings → Saving and backups**. Select a parent folder: the app creates `CampaignForge` inside it, or uses the folder directly when you select an existing `CampaignForge` folder. This browser permission step is required the first time. Chrome and Edge support this feature.
 
 The app remembers the folder when browser storage allows it. On launch it checks permission and automatically loads the workspace; use **Reconnect CampaignForge** when permission needs renewal. A new campaign gets a JSON file and later edits save automatically after a short pause. Shared libraries and unassigned survivors use `shared.json`; `workspace.json` records the active campaign files. Filenames use stable IDs, so renaming campaigns keeps their file. Keep the whole folder together when moving or syncing it.
 
@@ -22,11 +22,13 @@ Campaign and shared files retain the previous committed version, and the workspa
 
 Removed campaigns disappear from the workspace list; their files remain on disk for recovery and are not automatically reimported. **Disconnect folder** keeps the files and browser data. Folder access may need to be granted again after browser cleanup, moving the HTML, or using another device. For Google Drive or OneDrive, choose a synced parent folder, use one computer or app tab at a time, and wait for sync before switching. The app confirms local writes; your cloud client handles uploading.
 
-## Backups and synced folders
+## Saving and backups
 
-Browser autosave keeps data on the current device. A warning appears when changes are not included in the last exported backup or saved data file; leaving the page also prompts while those changes remain unbacked up.
+**Settings → Saving and backups** combines CampaignForge folder saving with **Export Backup** and **Restore Backup**. CampaignForge can live in any local folder you choose, including a synced Google Drive or OneDrive folder. No separate cloud connection or JSON data-file setup is needed. The HTML app can be kept separately and opened locally. Your sync app uploads the folder; use one computer or app tab at a time and wait for sync before switching.
 
-In **Settings → Backups and Google Drive / OneDrive folders**, use **Create data file** or **Open data file** to connect a GM JSON backup in a synced folder. Keep `GM Companion.html` in that folder too, and open the HTML locally. **Save data file** writes back to the connected JSON; optional automatic saving writes later changes. Chrome and Edge support this file access; other browsers can export and restore backups manually. Reopen the data file after restarting the app. Loading asks before replacing browser data. External file changes stop writes until you reopen the file. Use one computer at a time and wait for your cloud app to finish syncing before switching. The app reports local file saves; cloud upload status belongs to Google Drive or OneDrive.
+Browser autosave keeps data on the current device. A warning appears when changes have not been saved to CampaignForge or exported as a backup; leaving the page also prompts while changes remain unsaved to a file. Its **Backup settings** button opens Settings. Folder saving requires desktop Chrome or Edge; portable backup export and restore work in other browsers.
+
+**Export Backup** downloads a complete GM JSON backup for recovery or transfer. **Restore Backup** validates it and asks before replacing browser data. Existing complete GM JSON data files can also be restored this way. Restoring pauses an attached CampaignForge folder until you choose which copy to keep. Backup buttons appear only in Settings.
 
 ## Start a campaign
 
@@ -114,15 +116,15 @@ The bundled Bestiary Core contains 78 creatures with linked weapon and trait rec
 
 ## Saving and backups
 
-Data is stored locally in the current browser profile. There is no account or automatic cross-device synchronization. Wait for the saved status before leaving. If autosave fails, keep the page open and export a GM backup.
+Data is stored locally in the current browser profile. There is no account or automatic cross-device synchronization. Wait for the saved status before leaving. If autosave fails, keep the page open and choose **Settings → Export Backup**.
 
-**Sessions → Export Backup** includes characters, campaigns, sessions, NPCs, factions, both Codex libraries, trackers and GM notes. **Restore Backup** validates and asks before replacing the current database, including campaign assignments. It is a separate workflow from survivor imports and continues to restore GM campaigns normally.
+**Settings → Export Backup** includes characters, campaigns, sessions, NPCs, factions, both Codex libraries, trackers and GM notes. **Restore Backup** validates and asks before replacing the current database, including campaign assignments. It is a separate workflow from survivor imports and continues to restore GM campaigns normally.
 
 GM backups can contain private notes and campaign secrets. Share a survivor export or Player Codex library when you intend to share player-facing data. Before changing devices, browsers or storage locations, export a GM backup. If an app reports an unsupported newer database schema, update the app; do not clear browser data or manually downgrade its version marker.
 
 ## Application version and updates
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.5.0** (2026-12-13).
+The sidebar version link opens About → Version & Updates. Current stable version: **1.5.1** (2026-12-13).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 

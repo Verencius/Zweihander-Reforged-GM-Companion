@@ -2,7 +2,7 @@
 const GM_FOLDER_RECEIPT_KEY='zweihander-campaignforge-receipt-v1';
 let gmFolder=null,gmFolderIndex=null,gmFolderBaseline=new Map(),gmFolderData=null,gmFolderReceipt=null;
 let gmFolderBusy=false,gmFolderPaused=false,gmFolderApplying=false,gmFolderAgain=false,gmFolderTimer=null,gmFolderRemembered=null,gmFolderNeedsPermission=false,gmFolderCanRetry=false;
-let gmFolderMessage='Choose a parent folder once. CampaignForge will be created inside it and remembered by this browser.';
+let gmFolderMessage='No folder connected.';
 try{gmFolderReceipt=JSON.parse(localStorage.getItem(GM_FOLDER_RECEIPT_KEY)||'null');}catch{}
 const gmFolderClone=value=>JSON.parse(JSON.stringify(value));
 const gmFolderSignature=value=>gmFileHash(JSON.stringify(value));
@@ -141,7 +141,12 @@ async function gmFolderDisconnect(){
  if(gmFolderBusy)return false;gmFolder=null;gmFolderRemembered=null;gmFolderIndex=null;gmFolderData=null;gmFolderBaseline=new Map();gmFolderPaused=false;gmFolderAgain=false;if(gmFolderTimer!==null)clearTimeout(gmFolderTimer);gmFolderTimer=null;
  try{await gmFolderStore(undefined,true);}catch{}gmFolderMessage='CampaignForge disconnected. Browser autosave continues; files have been kept.';gmFolderRefresh();return true;
 }
-function gmFolderSettingsLayout(){return `<article class="card settings-card" id="gm-folder-settings"><h4>CampaignForge folder</h4><p>Choose a parent folder once. The app creates <strong>CampaignForge</strong> inside it, loads its campaigns, and automatically updates a separate JSON file for each campaign. Codex libraries and unassigned survivors use a shared file.</p><p>Keep this folder in Google Drive or OneDrive if you want your sync app to upload it. Use one computer or app tab at a time and wait for sync before switching. Removed campaigns stay off the workspace list; their files are kept for recovery.</p>${typeof window.showDirectoryPicker==='function'?`<div class="actions">${gmButton('folder-connect',gmFolder||gmFolderRemembered?'Choose another folder':'Set up CampaignForge','',gmFolderBusy)}${gmButton('folder-reconnect','Reconnect CampaignForge','',gmFolderBusy||!gmFolder&&!gmFolderRemembered)}${gmButton('folder-save','Save now','',gmFolderBusy||!gmFolder||gmFolderPaused)}${gmButton('folder-disconnect','Disconnect folder','',gmFolderBusy||!gmFolder&&!gmFolderRemembered)}</div>`:'<p>Folder saving needs Chrome or Edge. Export Backup and Restore Backup remain available in this browser.</p>'}<p role="status">${esc(gmFolderMessage)}</p><p class="muted">The browser remembers folder access when possible. If permission expires, click Reconnect CampaignForge. Browser autosave and portable backup exports remain available.</p></article>`;}
+function gmFolderSettingsLayout(){
+ const heading='<article class="card settings-card" id="gm-folder-settings"><h4>Saving and backups</h4><h5>CampaignForge folder</h5>';
+ if(typeof window.showDirectoryPicker!=='function')return heading+'<p>Folder autosave is unavailable in this browser. Open <strong>GM Companion.html</strong> in desktop Chrome or Edge to set it up.</p>'+gmFileSettingsLayout()+'</article>';
+ const intro=gmFolder||gmFolderRemembered?'':'<p>Choose a parent folder to create <strong>CampaignForge</strong> and start saving automatically. This browser remembers your choice; reconnect if access expires.</p>';
+ return heading+intro+'<p>CampaignForge saves each campaign to its own JSON file. Libraries and unassigned survivors share a file.</p><p>Use any local folder, including a synced Google Drive or OneDrive folder.</p>'+`<div class="actions">${gmButton('folder-connect',gmFolder||gmFolderRemembered?'Choose another folder':'Set up CampaignForge','',gmFolderBusy)}${gmButton('folder-reconnect','Reconnect CampaignForge','',gmFolderBusy||!gmFolder&&!gmFolderRemembered)}${gmButton('folder-save','Save now','',gmFolderBusy||!gmFolder||gmFolderPaused)}${gmButton('folder-disconnect','Disconnect folder','',gmFolderBusy||!gmFolder&&!gmFolderRemembered)}</div><p role="status">${esc(gmFolderMessage)}</p><p class="muted">For cloud syncing, use one app tab or computer at a time and wait for sync before switching. Removed campaign files are kept for recovery.</p>${gmFileSettingsLayout()}</article>`;
+}
 function gmFolderRefresh(){
  const settings=$('gm-folder-settings');if(settings)settings.outerHTML=gmFolderSettingsLayout();
  const panel=$('gm-folder-status');if(!panel)return;

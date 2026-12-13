@@ -6,8 +6,8 @@ const context={console,document:{getElementById:el,body:{classList:{toggle(name,
 vm.createContext(context);vm.runInContext(['schema.js','gm-identity.js','app.js','gm.js','gm-import.js','gm-antagonists.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n'),context);
 const run=s=>vm.runInContext(s,context);
 assert.equal(run('tab'),'Sessions');
-assert(run('gmWorkspace()').includes('Export Backup'));
-assert(run('gmWorkspace()').includes('Restore Backup'));
+assert(!run('gmWorkspace()').includes('Export Backup'));
+assert(!run('gmWorkspace()').includes('Restore Backup'));
 assert(!run('settingsLayout()').includes('Overview layout'));
 assert(!run('settingsLayout()').includes('Afflictions and Injuries'));
 assert(run('settingsLayout()').includes('Portrait upload resolution'));

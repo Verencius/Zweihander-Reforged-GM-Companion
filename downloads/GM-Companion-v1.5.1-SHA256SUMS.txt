@@ -1,0 +1,5 @@
+526b65f9cf226b310a69a209f4560a12a71c1299642a3be2b22acd2d9ef5ce60  GM Companion.html
+34163cacf29bcb7416d64831d1c82fd6d52481fbfc638d881eee3ca3a8589c94  gm-version.json
+eee9e1e1fa15a4029e6cf6c5ddf54a82cfb0a3237eb8b1c96d514be53156cd6d  Bestiary Core.json
+b58696dc2962490bd4fc19f238373c7a457444db6e820c632c934c6b1f054f73  downloads/GM-Companion-v1.5.1.zip
+79019da0e515ddfdf360ffd511a45c006abb38e35167791f525a584cb991a187  downloads/GM-Companion-v1.5.1-Source.zip

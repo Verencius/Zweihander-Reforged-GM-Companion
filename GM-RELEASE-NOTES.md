@@ -1,3 +1,16 @@
+# GM Companion 1.5.1 — 2026-12-13
+
+- Combine CampaignForge folder saving and portable backups in Settings → Saving and backups. Remove the separate Google Drive / OneDrive data-file setup controls.
+- Keep Export Backup and Restore Backup only in Settings. Remove their Sessions and About shortcuts; the unsaved-changes warning opens Backup settings.
+- Replace the Files and syncing foldout with concise, visible instructions. Clarify that CampaignForge can use any chosen local folder, including a synced Google Drive or OneDrive folder, and that initial setup requires choosing a parent folder.
+- Update in-app Help and both companion guides. Existing complete GM JSON data files remain compatible with Restore Backup.
+
+To update, use Settings → Export Backup, close old app tabs, replace GM Companion.html, and reopen it in the same browser. CampaignForge folder access remains remembered when browser permission allows. Use one app tab or computer at a time and wait for cloud sync before switching.
+
+Validation: all 87 automated test files passed. Browser checks verified the Settings layout and version label. App/source ZIP rebuilds and SHA-256 checksums were verified.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.5.0 — 2026-12-13
 
 - Add CampaignForge folder storage in the launch banner and Settings. Select a parent folder once; the app creates CampaignForge inside it or opens an existing CampaignForge folder.
