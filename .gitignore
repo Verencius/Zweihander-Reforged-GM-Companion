@@ -50,3 +50,6 @@ dist/
 
 !downloads/GM-Companion-v1.6.1.zip
 !downloads/GM-Companion-v1.6.1-Source.zip
+
+# Versioned download copies are generated from the stable HTML source.
+GM Companion v*.html

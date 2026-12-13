@@ -1,16 +1,16 @@
 # Zweihänder Reforged GM Companion
 
-Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.6.1](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.6.1) (2026-12-13).
+Open the versioned HTML app, such as **GM Companion v1.7.0.html**, in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.7.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.7.0) (2026-12-13).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.6.1 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.1/downloads/GM-Companion-v1.6.1.zip)
-- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.1/GM%20Companion.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.1/downloads/GM-Companion-v1.6.1-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.1/downloads/GM-Companion-v1.6.1-SHA256SUMS.txt)
+- [GM Companion 1.7.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.0/downloads/GM-Companion-v1.7.0.zip)
+- [Standalone HTML](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/download/gm-v1.7.0/GM.Companion.v1.7.0.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.0/downloads/GM-Companion-v1.7.0-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.7.0/downloads/GM-Companion-v1.7.0-SHA256SUMS.txt)
 
 ## CampaignForge folder autosave
 
@@ -35,7 +35,7 @@ Browser autosave keeps data on the current device. A warning appears when change
 1. Create a campaign in **Book of Campaigns**, then select it in the sidebar.
 2. Open **Book of Survivors → Import character** to import a Character Forge character export or full backup. This picker accepts JSON files under 2 MB; export survivors individually from a larger backup.
 3. New survivors are **Unassigned**. Use their Campaign dropdown or drag unlocked cards onto campaign targets. Campaign names from Forge do not create or assign GM campaigns. Updating an existing survivor preserves its current GM assignment.
-4. Create a session in **Sessions**, first in the sidebar. Book of Survivors controls which survivors are active in the campaign; Sessions controls session attendance.
+4. In **Sessions**, select an existing session, or enter a new name and choose **Create session**. Add an optional **Premise** in Session Recap. Book of Survivors controls which survivors are active in the campaign; Sessions controls session attendance.
 5. Add NPCs, factions, session notes and tags, then use **Trackers** to create combat or chase trackers.
 
 ## Survivors and player updates
@@ -54,11 +54,11 @@ The **Unassigned** drag target removes campaign membership. Character locks prot
 
 Book of Campaigns manages campaign names and descriptions. Book of Survivors manages campaign assignments and survivor activity. Sessions are created and managed in the separate Sessions tab. Use Active in campaign or Inactive in campaign on a survivor card to toggle availability in the selected campaign. Unassigning a survivor does not delete their character.
 
-Sessions shows survivor portraits only; adding NPCs to a session keeps their copies available internally without placing them among survivors. The sidebar starts with Sessions, then Survivors. The combined Session Recap card holds survivor participation controls, tags, recap text and GM notes; each text field retains its existing saved content. The larger recap and GM notes fields are on separate full-width rows and can be resized vertically. Tags reference faction, NPC or creature names; they do not add tracker participants. **Print recap** prints the selected recap, GM notes, tags and attendance. **Rename session** opens an inline name editor in the top Sessions panel. **Delete session** asks for confirmation, then removes that session and its recap, GM notes, scenes and trackers. Locked sessions must be unlocked before rename or deletion. The Lock session control stays in the recap card. **Lock session** protects participation, notes and its trackers; unlock it to edit them.
+Sessions shows survivor portraits only; adding NPCs to a session keeps their copies available internally without placing them among survivors. The sidebar starts with Sessions, then Survivors. An **OR** separates the existing-session selector from the new-session form. The optional **Premise** at the top of Session Recap records the opening situation or central hook and saves automatically. The combined Session Recap card holds survivor participation controls, tags, premise, recap text and GM notes; each text field retains its existing saved content. The larger recap and GM notes fields are on separate full-width rows and can be resized vertically. Tags reference faction, NPC or creature names; they do not add tracker participants. **Print recap** prints the selected premise, recap, GM notes, tags and attendance. **Rename session** and **Delete session** are in the Session Recap header. **Rename session** opens an inline name editor inside that card. **Delete session** asks for confirmation, then removes that session and its recap, GM notes, scenes and trackers. Locked sessions must be unlocked before rename or deletion. The Lock session control stays in the recap card. **Lock session** protects participation, notes and its trackers; unlock it to edit them.
 
 ## History
 
-History appears below Trackers. It shows every session in the selected campaign, newest sessions first, with participating survivor portraits and saved tags beneath each recap. Sessions without recap text show their name, survivors and tags without a blank recap area. Open session returns to that session in Sessions, preserving its lock state.
+History appears below Trackers. It shows every session in the selected campaign, newest sessions first, with each recorded premise, participating survivor portraits and saved tags beneath each recap. Sessions without recap text show their name, survivors and tags without a blank recap area. Open session returns to that session in Sessions, preserving its lock state.
 
 History reads participation from each session, including survivors later deactivated or moved to another campaign. Deleted/unavailable survivor records show a generic placeholder. GM notes remain in the session editor. History does not create copies or alter existing session data; edits to a recap appear here automatically.
 
@@ -126,7 +126,9 @@ GM backups can contain private notes and campaign secrets. Share a survivor expo
 
 ## Application version and updates
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.6.1** (2026-12-13).
+HTML files in app ZIPs and verified update downloads include the release version in their filename. Save CampaignForge or export a backup before switching filenames: browsers can store separate data for each local HTML file. If data is not shown, choose the existing CampaignForge folder or use Restore Backup. To retain the same browser-storage location, rename the download to your previous app filename before opening it. Keep one app tab open. The stable `GM Companion.html` source/preview filename remains available for compatibility.
+
+The sidebar version link opens About → Version & Updates. Current stable version: **1.7.0** (2026-12-13).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 

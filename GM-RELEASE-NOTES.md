@@ -1,3 +1,16 @@
+# GM Companion 1.7.0 — 2026-12-13
+
+- Add an optional session premise, saved separately from Recap and GM notes. Edit it at the top of Session Recap; it also appears in History and printed recaps and respects session locking. Existing sessions and backups remain compatible.
+- Move Rename session and Delete session into the Session Recap header, with the inline name editor inside that card. Keep session selection and creation together in the top card, separated by OR.
+- Include the app version in the standalone download filename: GM Companion v1.7.0.html. App ZIPs and in-app updates use the versioned filename; the source build retains GM Companion.html as a stable alias.
+- Update in-app Help, both companion guides and regression checks.
+
+Before updating, use Settings → Export Backup or save your CampaignForge folder, then close old app tabs. Open GM Companion v1.7.0.html in the same browser. A new filename can show separate browser storage; reconnect your existing CampaignForge folder or use Settings → Restore Backup if your campaigns are missing. Use one app tab or computer at a time.
+
+Validation: all 89 automated test files passed. Browser checks verified the simplified Sessions card and the controls and premise field in Session Recap. App/source ZIP rebuilds and SHA-256 checksums were verified.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.6.1 — 2026-12-13
 
 - Put favorite NPCs and Bestiary creatures first within their combat picker groups and chase search results. Preserve the existing order within each group and keep archived NPCs excluded.
