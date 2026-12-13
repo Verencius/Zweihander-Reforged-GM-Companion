@@ -1,16 +1,16 @@
 # Zweihänder Reforged GM Companion
 
-Open the versioned HTML app, such as **GM Companion v1.7.0.html**, in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.7.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.7.0) (2026-12-13).
+Open the versioned HTML app, such as **GM Companion v1.7.1.html**, in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.7.1](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.7.1) (2026-12-13).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.7.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.0/downloads/GM-Companion-v1.7.0.zip)
-- [Standalone HTML](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/download/gm-v1.7.0/GM.Companion.v1.7.0.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.0/downloads/GM-Companion-v1.7.0-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.7.0/downloads/GM-Companion-v1.7.0-SHA256SUMS.txt)
+- [GM Companion 1.7.1 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.1/downloads/GM-Companion-v1.7.1.zip)
+- [Standalone HTML](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/download/gm-v1.7.1/GM.Companion.v1.7.1.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.7.1/downloads/GM-Companion-v1.7.1-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.7.1/downloads/GM-Companion-v1.7.1-SHA256SUMS.txt)
 
 ## CampaignForge folder autosave
 
@@ -128,7 +128,7 @@ GM backups can contain private notes and campaign secrets. Share a survivor expo
 
 HTML files in app ZIPs and verified update downloads include the release version in their filename. Save CampaignForge or export a backup before switching filenames: browsers can store separate data for each local HTML file. If data is not shown, choose the existing CampaignForge folder or use Restore Backup. To retain the same browser-storage location, rename the download to your previous app filename before opening it. Keep one app tab open. The stable `GM Companion.html` source/preview filename remains available for compatibility.
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.7.0** (2026-12-13).
+The sidebar version link opens About → Version & Updates. Current stable version: **1.7.1** (2026-12-13).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 

@@ -1,3 +1,13 @@
+# GM Companion 1.7.1 — 2026-12-13
+
+- Rename the survivor summary heading from “Renowns” to “Renown”. Existing character data is unchanged.
+
+Before updating, use Settings → Export Backup or save your CampaignForge folder, then close old app tabs. Open GM Companion v1.7.1.html in the same browser. If your campaigns are missing, reconnect your existing CampaignForge folder or use Settings → Restore Backup.
+
+Validation: JavaScript syntax and the corrected heading were checked in both generated HTML files. App/source ZIP rebuilds and SHA-256 checksums were verified.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.7.0 — 2026-12-13
 
 - Add an optional session premise, saved separately from Recap and GM notes. Edit it at the top of Session Recap; it also appears in History and printed recaps and respects session locking. Existing sessions and backups remain compatible.
