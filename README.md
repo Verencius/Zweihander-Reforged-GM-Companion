@@ -1,16 +1,16 @@
 # Zweihänder Reforged GM Companion
 
-Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.6.0](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.6.0) (2026-12-13).
+Open **GM Companion.html** in a modern browser. It is a self-contained offline app; the online preview runs the same app, with campaign data saved locally in the browser. Current stable release: [GM Companion 1.6.1](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/tag/gm-v1.6.1) (2026-12-13).
 
 The app's **Help** tab provides the current task-based guide. It covers campaign preparation, survivor imports, NPCs, factions, combat, chases, both Codex libraries, read-only Bestiary browsing, creature editing in GM Codex, and backups.
 
 ## Downloads
 
 - [Latest release](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/releases/latest)
-- [GM Companion 1.6.0 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.0/downloads/GM-Companion-v1.6.0.zip)
-- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.0/GM%20Companion.html)
-- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.0/downloads/GM-Companion-v1.6.0-Source.zip)
-- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.0/downloads/GM-Companion-v1.6.0-SHA256SUMS.txt)
+- [GM Companion 1.6.1 app ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.1/downloads/GM-Companion-v1.6.1.zip)
+- [Standalone HTML](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.1/GM%20Companion.html)
+- [Source ZIP](https://github.com/Verencius/Zweihander-Reforged-GM-Companion/raw/refs/tags/gm-v1.6.1/downloads/GM-Companion-v1.6.1-Source.zip)
+- [SHA-256 checksums](https://raw.githubusercontent.com/Verencius/Zweihander-Reforged-GM-Companion/gm-v1.6.1/downloads/GM-Companion-v1.6.1-SHA256SUMS.txt)
 
 ## CampaignForge folder autosave
 
@@ -88,7 +88,7 @@ Trackers are separate from session attendance and legacy scenes. Close tracker h
 
 ### Combat
 
-Create a combat tracker with at least one active session survivor and optional campaign NPCs or Bestiary creatures. Roll or enter initiative, use Next turn to advance, and adjust AP, Peril, Damage and threshold modifiers. AP costs and most narrative trait effects remain manual.
+Create a combat tracker with at least one active session survivor and optional campaign NPCs or Bestiary creatures. Favorite NPCs and creatures appear first within their picker groups; chase candidate searches use the same order. Roll or enter initiative, use Next turn to advance, and adjust AP, Peril, Damage and threshold modifiers. AP costs and most narrative trait effects remain manual.
 
 Deadly xN gives the same creature N independently rolled initiative slots. The slots share AP, condition tracks and incapacitation. The skull control excludes an incapacitated participant from turn order. NPC and creature weapon/trait references are available beside the tracker.
 
@@ -108,7 +108,7 @@ Switch to combat creates a linked combat with the chase participants, initiative
 
 Clone creates an unlocked, independent entry in a custom library. Creature clones also copy linked weapons and traits, reusing unchanged dependency copies already there. Source entries remain intact.
 
-**Bestiary** is read-only and shares creature records with GM Codex. Search and expand rows to read profiles. Create, edit, lock and remove creatures in GM Codex. Custom creatures show their library name. The editor separates size, classification, attributes/bonuses, armor and Deadly. Damage thresholds use BB + armor, then +6/+12/+18; Peril uses WB +3, then +6/+12/+18, or a dash for Peril immunity. Add or remove linked weapon/trait entries through their pickers.
+**Bestiary** is read-only and shares creature records with GM Codex. Search and expand rows to read profiles. Create, edit, lock and remove creatures in GM Codex. Custom creatures show their library name. The editor separates size, classification, attributes/bonuses, armor and Deadly. Bestiary profiles show all four calculated thresholds. Damage thresholds use BB + armor, then +6/+12/+18; Peril uses WB +3, then +6/+12/+18, or a dash for Peril immunity. Add or remove linked weapon/trait entries through their pickers.
 
 Use the star beside each creature to toggle favorites, including creatures in locked libraries. Choose Favorites to show only starred creatures; search works in both views. Favorites are saved with GM data, portable backups and the CampaignForge shared file. Starring leaves creature stats, revisions and library exports unchanged.
 
@@ -126,7 +126,7 @@ GM backups can contain private notes and campaign secrets. Share a survivor expo
 
 ## Application version and updates
 
-The sidebar version link opens About → Version & Updates. Current stable version: **1.6.0** (2026-12-13).
+The sidebar version link opens About → Version & Updates. Current stable version: **1.6.1** (2026-12-13).
 
 Check for updates runs only when clicked and requires internet access. It checks published stable GM Companion releases in [the dedicated GM Companion repository](https://github.com/Verencius/Zweihander-Reforged-GM-Companion), reads the matching release manifest, and offers Download update for a newer version. Downloads are verified against the release's SHA-256 checksum and saved as GM Companion.html. The running app and browser data are not replaced automatically. Export a GM backup, close the app, replace its HTML file in the same folder and reopen it. If offline, checking reports an error while the app remains usable. A development build newer than the stable release reports that status instead of offering a downgrade.
 

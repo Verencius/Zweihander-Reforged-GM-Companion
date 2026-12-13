@@ -1,3 +1,15 @@
+# GM Companion 1.6.1 — 2026-12-13
+
+- Put favorite NPCs and Bestiary creatures first within their combat picker groups and chase search results. Preserve the existing order within each group and keep archived NPCs excluded.
+- Show all four calculated Damage and Peril thresholds in Bestiary profiles, including older records that only store a base value. Keep armor information where applicable and a dash for Peril immunity. For example, Damage 7 becomes 7 / 13 / 19 / 25 and Peril 9 becomes 9 / 15 / 21 / 27.
+- Update in-app Help, both companion guides and regression checks.
+
+To update, choose Settings → Export Backup, close old app tabs, replace GM Companion.html, and reopen it in the same browser. CampaignForge folder access remains remembered when browser permission allows.
+
+Validation: all 88 automated test files passed. Browser checks verified favorite-first combat picker order and complete Bestiary thresholds. App/source ZIP rebuilds and SHA-256 checksums were verified.
+
+Software: GPL-3.0. Third-party game content retains its own rights.
+
 # GM Companion 1.6.0 — 2026-12-13
 
 - Add star favorites to Bestiary creatures, with All creatures / Favorites views and search in both. Favorites work with locked creatures and persist through browser reloads, complete backups and CampaignForge folder saves without changing creature stats or library exports.

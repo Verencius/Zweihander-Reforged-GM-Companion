@@ -20,7 +20,19 @@ const backup=c.gmBackup(),receiver=harness();assert(receiver.c.gmRestore(backup)
 const split=c.gmFolderSplit(backup),joined=c.gmFolderJoin(split.shared,split.records);assert.deepEqual(joined.gm.bestiaryFavorites,backup.gm.bestiaryFavorites);
 assert(c.gmToggleBestiaryFavorite('beast-one'));assert(!c.gmBestiaryFavorites().has('beast-one'));assert(!c.gmBestiaryFavorites().has('trait'));
 for(const bad of ['beast-one',['beast-one','beast-one'],[false]])assert.throws(()=>c.gmValidate({...run('gm'),bestiaryFavorites:bad}),/favorites/);
+// Legacy single-value thresholds must render as full calculated progressions.
+const legacy={id:'legacy',kind:'creature',name:'Commoner',description:'',stats:'',traits:'',initiative:0,locked:false,thresholds:'7',perilThresholds:'9',attributeValues:c.gmCreatureAttributeValues({})};legacy.attributeValues.Brawn.bonus=7;legacy.attributeValues.Willpower.bonus=6;
+const legacyBefore=JSON.stringify(legacy),profile=c.gmBestiaryContent(legacy);assert(profile.includes('Damage thresholds:</strong> 7 / 13 / 19 / 25'));assert(profile.includes('Peril thresholds:</strong> 9 / 15 / 21 / 27'));assert.equal(JSON.stringify(legacy),legacyBefore);assert(!c.gmBestiaryContent({...legacy,armorType:'None',armorValue:0}).includes('(None 0)'));
+const immuneProfile=c.gmBestiaryContent({...legacy,armorValue:3,armorType:'Natural',immunities:'Peril'});assert(immuneProfile.includes('10 / 16 / 22 / 28 (Natural 3)'));assert(immuneProfile.includes('Peril thresholds:</strong> –'));
+assert(c.gmBestiaryContent({...legacy,thresholds:'',perilThresholds:''}).includes('7 / 13 / 19 / 25'));
+// Favorites move to the front of each picker group without reordering saved data.
+assert(c.gmCreate('campaign','Favorite picker'));assert(c.gmAddAntagonist('Alpha NPC',''));assert(c.gmAddAntagonist('Zulu NPC',''));assert(c.gmAddAntagonist('Archived NPC',''));
+run('gmCampaignDetails().antagonists[1].favorite=true;gmCampaignDetails().antagonists[2].favorite=true;gmCampaignDetails().antagonists[2].archived=true;gmTrackerDraft="combat"');
+const sourceOrder=run('JSON.stringify({codex:gm.codex,npcs:gmCampaignDetails().antagonists})');
+assert.deepEqual(Array.from(c.gmTrackerSourceChoices('npc'),e=>e.name),['Zulu NPC','Alpha NPC']);assert.deepEqual(Array.from(c.gmTrackerSourceChoices('creature'),e=>e.id),['beast-two','beast-one']);
+const picker=c.gmTrackersLayout();assert(picker.indexOf('Zulu NPC')<picker.indexOf('Alpha NPC'));assert(picker.indexOf('value="beast-two"')<picker.indexOf('value="beast-one"'));assert(!picker.includes('Archived NPC'));
+assert.deepEqual(Array.from(c.gmChaseSources('npc'),e=>e.name),['Zulu NPC','Alpha NPC']);assert.deepEqual(Array.from(c.gmChaseSources('creature'),e=>e.key),['creature:beast-two','creature:beast-one']);assert.equal(c.gmChaseSources(null,'creature:beast-one').length,1);assert.equal(run('JSON.stringify({codex:gm.codex,npcs:gmCampaignDetails().antagonists})'),sourceOrder);
 assert(c.gmLoadedLibrariesLayout().includes('aria-label="Remove library Custom"'));assert(c.gmCodexLibraryManagerLayout().includes('data-gm-action="gm-library-remove"'));
 assert(c.gmRequestCodexLibraryRemoval('Custom'));assert(c.gmCodexLibraryManagerLayout().includes('Remove library and entries'));assert(c.gmCodexLibraryManagerLayout().includes('<dialog id="gm-library-removal-dialog"'));assert(c.gmCodexLibraryManagerLayout().includes('autofocus'));c.gmCancelCodexLibraryRemoval();assert(c.gmBestiaryFavorites().has('beast-two'),'Cancel keeps favorites and entries');
 assert(c.gmRequestCodexLibraryRemoval('Custom'));assert(c.gmRemoveCodexLibrary());assert(!c.gmBestiaryFavorites().has('beast-two'));assert(!c.gmCodexLibraryNames().includes('Custom'));assert(run("gm.codex.some(e=>e.id==='beast-one')"));
-console.log('Passed: locked-creature favorites, filtered search, unchanged entries/exports, reload/backup/folder persistence, malformed favorites and library removal/cancellation.');
+console.log('Passed: locked-creature favorites, filtered search, unchanged entries/exports, reload/backup/folder persistence, malformed favorites, favorite-first tracker candidates, complete thresholds and library removal/cancellation.');

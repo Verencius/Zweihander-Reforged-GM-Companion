@@ -1,13 +1,13 @@
 {
   "app": "Zweihander Reforged GM Companion",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "date": "2026-12-13",
   "database": {
     "id": "zweihander-reforged",
     "schemaVersion": 7,
     "catalogVersion": "2026.12.04.4"
   },
-  "sha256": "33e515ab95e7c43e99012702e1b3d4ffbe4e0a854d726d4e3f40602aabfadda1",
-  "build": "gm-v1.6.0",
+  "sha256": "2bd44fefbfd9d8233721374a161dbb3105e8db85f429cf2ca520c6a4aefb02e4",
+  "build": "gm-v1.6.1",
   "channel": "stable"
 }
